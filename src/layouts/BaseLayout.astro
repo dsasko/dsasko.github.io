@@ -1,13 +1,13 @@
 ---
-import "@fontsource-variable/archivo/wdth.css";
-import "../styles/main.scss";
-import { careerStartYear } from "../data/career";
+import '@fontsource-variable/archivo/wdth.css';
+import '../styles/main.scss';
+import { careerStartYear } from '../data/career';
 
-const siteTitle = "Denis Šaško";
+const siteTitle = 'Denis Šaško';
 const yearsBuilding = new Date().getFullYear() - careerStartYear;
 const siteDescription = `Software Engineer (Frontend) from Zagreb, Croatia. ${yearsBuilding} years of building for the web, and a CV you can print straight from this page.`;
-const siteUrl = Astro.site ?? new URL("https://dsasko.github.io/");
-const versionId = "20241007v2";
+const siteUrl = Astro.site ?? new URL('https://dsasko.github.io/');
+const versionId = '20241007v2';
 ---
 
 <!doctype html>
@@ -34,24 +34,24 @@ const versionId = "20241007v2";
   <body>
     <slot />
     <script is:inline>
-      (function(){
+      (function () {
         const dateFormattingOptions = {
           year: 'numeric',
           month: 'long',
-          day: 'numeric'
+          day: 'numeric',
         };
         const currentDate = new Date();
-        document.querySelectorAll('[data-js="generated-on"]').forEach(elem => {
-          elem.textContent = currentDate.toLocaleDateString("en-US", dateFormattingOptions);
+        document.querySelectorAll('[data-js="generated-on"]').forEach((elem) => {
+          elem.textContent = currentDate.toLocaleDateString('en-US', dateFormattingOptions);
         });
 
-        document.querySelectorAll('[data-js="print"]').forEach(button => {
+        document.querySelectorAll('[data-js="print"]').forEach((button) => {
           button.addEventListener('click', () => window.print());
         });
 
         // Chart roles scroll to their job without adding a #hash to the URL.
         const jumpTo = (id) => {
-          const job = document.getElementById('role-' + id);
+          const job = document.getElementById(`role-${id}`);
           if (job) job.scrollIntoView({ block: 'start' });
         };
         document.addEventListener('click', (e) => {
@@ -71,8 +71,13 @@ const versionId = "20241007v2";
         const setActive = (id) => {
           if (id === activeId) return;
           activeId = id;
-          document.querySelectorAll('[data-role].is-active').forEach(el => el.classList.remove('is-active'));
-          if (id) document.querySelectorAll('[data-role="' + id + '"], [data-also~="' + id + '"]').forEach(el => el.classList.add('is-active'));
+          document
+            .querySelectorAll('[data-role].is-active')
+            .forEach((el) => el.classList.remove('is-active'));
+          if (id)
+            document
+              .querySelectorAll(`[data-role="${id}"], [data-also~="${id}"]`)
+              .forEach((el) => el.classList.add('is-active'));
         };
 
         const jobs = [...document.querySelectorAll('.job[data-role]')];
@@ -91,7 +96,9 @@ const versionId = "20241007v2";
           if (current && jobList.getBoundingClientRect().bottom < line) current = null;
           setActive(current ? current.dataset.role : null);
         };
-        const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
+        const schedule = () => {
+          if (!frame) frame = requestAnimationFrame(update);
+        };
         window.addEventListener('scroll', schedule, { passive: true });
         window.addEventListener('resize', schedule, { passive: true });
         update();

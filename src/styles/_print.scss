@@ -1,279 +1,279 @@
 @media not print {
-	.print-only {
-		display: none !important;
-	}
+  .print-only {
+    display: none !important;
+  }
 }
 
 @page {
-	margin: 13mm 14mm 14mm;
+  margin: 13mm 14mm 14mm;
 }
 
 @media print {
-	.screen-only {
-		display: none !important;
-	}
+  .screen-only {
+    display: none !important;
+  }
 
-	html {
-		-webkit-print-color-adjust: exact;
-		print-color-adjust: exact;
-		scroll-behavior: auto;
-	}
+  html {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    scroll-behavior: auto;
+  }
 
-	body {
-		background: #fff;
-		font-size: 9.2pt;
-		line-height: 1.36;
-	}
+  body {
+    background: #fff;
+    font-size: 9.2pt;
+    line-height: 1.36;
+  }
 
-	.wrap {
-		max-width: none;
-		padding-inline: 0;
-	}
+  .wrap {
+    max-width: none;
+    padding-inline: 0;
+  }
 
-	a {
-		color: var(--route-deep);
-		text-decoration-color: color-mix(in srgb, var(--route) 35%, transparent);
-	}
+  a {
+    color: var(--route-deep);
+    text-decoration-color: color-mix(in srgb, var(--route) 35%, transparent);
+  }
 
-	/* Header: photo, identity, contact column */
-	.masthead {
-		grid-template-columns: 25mm minmax(0, 1fr) auto;
-		grid-template-areas:
-			"photo name contact"
-			"photo id contact";
-		gap: 0 6mm;
-		align-items: end;
-		padding: 0 0 4mm;
-	}
+  /* Header: photo, identity, contact column */
+  .masthead {
+    grid-template-columns: 25mm minmax(0, 1fr) auto;
+    grid-template-areas:
+      'photo name contact'
+      'photo id contact';
+    gap: 0 6mm;
+    align-items: end;
+    padding: 0 0 4mm;
+  }
 
-	.masthead__contact {
-		grid-area: contact;
-		align-self: end;
-	}
+  .masthead__contact {
+    grid-area: contact;
+    align-self: end;
+  }
 
-	.masthead__photo {
-		--leaf-tight: 2.5mm;
-		--leaf-open: 5mm;
-	}
+  .masthead__photo {
+    --leaf-tight: 2.5mm;
+    --leaf-open: 5mm;
+  }
 
-	.masthead__name {
-		font-size: 30pt;
-	}
+  .masthead__name {
+    font-size: 30pt;
+  }
 
-	.masthead__role {
-		margin-top: 2mm;
-		font-size: 11.5pt;
-	}
+  .masthead__role {
+    margin-top: 2mm;
+    font-size: 11.5pt;
+  }
 
-	.masthead__contact {
-		display: grid;
-		grid-template-columns: auto auto;
-		gap: 0.2mm 4mm;
-		font-size: 8.4pt;
+  .masthead__contact {
+    display: grid;
+    grid-template-columns: auto auto;
+    gap: 0.2mm 4mm;
+    font-size: 8.4pt;
 
-		dt {
-			color: var(--muted);
-		}
+    dt {
+      color: var(--muted);
+    }
 
-		dd {
-			font-weight: 600;
-		}
-	}
+    dd {
+      font-weight: 600;
+    }
+  }
 
-	/* Route strip */
-	.route {
-		padding-bottom: 1mm;
-	}
+  /* Route strip */
+  .route {
+    padding-bottom: 1mm;
+  }
 
-	.route__chart {
-		padding-top: 1mm;
-	}
+  .route__chart {
+    padding-top: 1mm;
+  }
 
-	.route__svg--print {
-		display: block;
-	}
+  .route__svg--print {
+    display: block;
+  }
 
-	.route__svg--wide,
-	.route__svg--compact {
-		display: none;
-	}
+  .route__svg--wide,
+  .route__svg--compact {
+    display: none;
+  }
 
-	.route__line {
-		animation: none;
-	}
+  .route__line {
+    animation: none;
+  }
 
-	.route__draw {
-		display: none;
-	}
+  .route__draw {
+    display: none;
+  }
 
-	.route__caption {
-		margin-top: 1mm;
-		max-width: none;
-		font-size: 7.8pt;
-	}
+  .route__caption {
+    margin-top: 1mm;
+    max-width: none;
+    font-size: 7.8pt;
+  }
 
-	/* Sections: title column + content column */
-	.section {
-		grid-template-columns: 33mm minmax(0, 1fr);
-		gap: 0 5mm;
-		padding-top: 3.2mm;
+  /* Sections: title column + content column */
+  .section {
+    grid-template-columns: 33mm minmax(0, 1fr);
+    gap: 0 5mm;
+    padding-top: 3.2mm;
 
-		> .section__title,
-		> .section__body {
-			grid-column: auto;
-			border-top: 0.6pt solid var(--hairline);
-			padding-top: 2.4mm;
-		}
+    > .section__title,
+    > .section__body {
+      grid-column: auto;
+      border-top: 0.6pt solid var(--hairline);
+      padding-top: 2.4mm;
+    }
 
-		> .section__title {
-			position: static;
-		}
-	}
+    > .section__title {
+      position: static;
+    }
+  }
 
-	.section__title {
-		font-size: 13.5pt;
-		break-after: avoid;
-	}
+  .section__title {
+    font-size: 13.5pt;
+    break-after: avoid;
+  }
 
-	.prose {
-		max-width: none;
+  .prose {
+    max-width: none;
 
-		> * + * {
-			margin-top: 0.55em;
-		}
-	}
+    > * + * {
+      margin-top: 0.55em;
+    }
+  }
 
-	.dash-list li {
-		padding-left: 4mm;
+  .dash-list li {
+    padding-left: 4mm;
 
-		&::before {
-			top: 0.7em;
-			width: 2mm;
-			height: 0.75pt;
-			background: var(--muted);
-		}
+    &::before {
+      top: 0.7em;
+      width: 2mm;
+      height: 0.75pt;
+      background: var(--muted);
+    }
 
-		& + li {
-			margin-top: 0.4mm;
-		}
-	}
+    & + li {
+      margin-top: 0.4mm;
+    }
+  }
 
-	/* Work */
-	.jobs {
-		gap: 2.6mm;
-	}
+  /* Work */
+  .jobs {
+    gap: 2.6mm;
+  }
 
-	/* A long role may continue on the next page; its heading block never strands alone. */
-	.job {
-		grid-template-columns: 22mm minmax(0, 1fr);
-		gap: 0 4mm;
-		break-inside: auto;
-	}
+  /* A long role may continue on the next page; its heading block never strands alone. */
+  .job {
+    grid-template-columns: 22mm minmax(0, 1fr);
+    gap: 0 4mm;
+    break-inside: auto;
+  }
 
-	.job__what,
-	.job__where,
-	.job__desc {
-		break-after: avoid;
-	}
+  .job__what,
+  .job__where,
+  .job__desc {
+    break-after: avoid;
+  }
 
-	.job li {
-		break-inside: avoid;
-	}
+  .job li {
+    break-inside: avoid;
+  }
 
-	.job__alongside {
-		font-size: 7.6pt;
-	}
+  .job__alongside {
+    font-size: 7.6pt;
+  }
 
-	.job__when {
-		padding-top: 0.6mm;
-		font-size: 8.4pt;
-		color: var(--ink-soft);
-	}
+  .job__when {
+    padding-top: 0.6mm;
+    font-size: 8.4pt;
+    color: var(--ink-soft);
+  }
 
-	.job__what {
-		font-size: 11pt;
-	}
+  .job__what {
+    font-size: 11pt;
+  }
 
-	.job__where {
-		font-size: 8.6pt;
-	}
+  .job__where {
+    font-size: 8.6pt;
+  }
 
-	.job__desc,
-	.job__resp {
-		max-width: none;
-		margin-top: 1mm;
-	}
+  .job__desc,
+  .job__resp {
+    max-width: none;
+    margin-top: 1mm;
+  }
 
-	.job__resp {
-		font-size: 8.8pt;
-	}
+  .job__resp {
+    font-size: 8.8pt;
+  }
 
-	.job__stack {
-		margin-top: 1.2mm;
-		font-size: 8.6pt;
-	}
+  .job__stack {
+    margin-top: 1.2mm;
+    font-size: 8.6pt;
+  }
 
-	/* Projects keep their URLs visible on paper */
-	.projects {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: 3mm 6mm;
-		break-inside: avoid;
+  /* Projects keep their URLs visible on paper */
+  .projects {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3mm 6mm;
+    break-inside: avoid;
 
-		p {
-			margin-top: 0.6mm;
-		}
-	}
+    p {
+      margin-top: 0.6mm;
+    }
+  }
 
-	.project__link {
-		font-size: 11pt;
-		text-decoration: none;
-	}
+  .project__link {
+    font-size: 11pt;
+    text-decoration: none;
+  }
 
-	a.--url::after {
-		content: " " attr(href);
-		margin-left: 1.5mm;
-		font-size: 7.8pt;
-		font-weight: 400;
-		font-stretch: 100%;
-		color: var(--muted);
-	}
+  a.--url::after {
+    content: ' ' attr(href);
+    margin-left: 1.5mm;
+    font-size: 7.8pt;
+    font-weight: 400;
+    font-stretch: 100%;
+    color: var(--muted);
+  }
 
-	.facts {
-		grid-template-columns: 34mm minmax(0, 1fr);
-		gap: 0.8mm 4mm;
-		break-inside: avoid;
+  .facts {
+    grid-template-columns: 34mm minmax(0, 1fr);
+    gap: 0.8mm 4mm;
+    break-inside: avoid;
 
-		dd + dt {
-			margin-top: 0;
-		}
-	}
+    dd + dt {
+      margin-top: 0;
+    }
+  }
 
-	.entries {
-		gap: 1.8mm;
-		max-width: none;
-		break-inside: avoid;
+  .entries {
+    gap: 1.8mm;
+    max-width: none;
+    break-inside: avoid;
 
-		p {
-			margin-top: 0.3mm;
-		}
-	}
+    p {
+      margin-top: 0.3mm;
+    }
+  }
 
-	.languages {
-		grid-template-columns: repeat(3, minmax(0, 1fr));
-		gap: 0 5mm;
-		break-inside: avoid;
+  .languages {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0 5mm;
+    break-inside: avoid;
 
-		dt {
-			font-size: 10.5pt;
-		}
-	}
+    dt {
+      font-size: 10.5pt;
+    }
+  }
 
-	.footer {
-		margin-top: 3mm;
-		padding: 2.4mm 0 0;
-		font-size: 7.8pt;
-		text-align: right;
-		border-top-width: 0.6pt;
-		break-inside: avoid;
-	}
+  .footer {
+    margin-top: 3mm;
+    padding: 2.4mm 0 0;
+    font-size: 7.8pt;
+    text-align: right;
+    border-top-width: 0.6pt;
+    break-inside: avoid;
+  }
 }

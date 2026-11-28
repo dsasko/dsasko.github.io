@@ -1,228 +1,349 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
-import RouteProfile from "../components/RouteProfile.astro";
-import { roles, careerStartYear } from "../data/career";
+import BaseLayout from '../layouts/BaseLayout.astro';
+import RouteProfile from '../components/RouteProfile.astro';
+import { roles, careerStartYear } from '../data/career';
 
 const currentYear = new Date().getFullYear();
 const yearsOnTheRoad = currentYear - careerStartYear;
 
 // Own studio (Fenom) first, then ongoing roles, then the rest newest-first.
 const workList = [...roles].sort((a, b) => {
-	if (!!a.parallel !== !!b.parallel) return a.parallel ? -1 : 1;
-	const aOpen = a.end === null ? 1 : 0;
-	const bOpen = b.end === null ? 1 : 0;
-	if (aOpen !== bOpen) return bOpen - aOpen;
-	return b.start - a.start;
+  if (!!a.parallel !== !!b.parallel) return a.parallel ? -1 : 1;
+  const aOpen = a.end === null ? 1 : 0;
+  const bOpen = b.end === null ? 1 : 0;
+  if (aOpen !== bOpen) return bOpen - aOpen;
+  return b.start - a.start;
 });
 
 const formatYears = (start: number, end: number | null) =>
-	end === null ? `${start} – now` : start === end ? `${start}` : `${start} – ${end}`;
+  end === null ? `${start} – now` : start === end ? `${start}` : `${start} – ${end}`;
 ---
 
 <BaseLayout>
-<header class="masthead wrap">
-	<div class="masthead__photo">
-		<img src="/img/shifter.jpg" alt="Portrait of Denis Šaško" width="701" height="709">
-	</div>
+  <header class="masthead wrap">
+    <div class="masthead__photo">
+      <img src="/img/shifter.jpg" alt="Portrait of Denis Šaško" width="701" height="709" />
+    </div>
 
-	<h1 class="masthead__name">Denis Šaško</h1>
+    <h1 class="masthead__name">Denis Šaško</h1>
 
-	<div class="masthead__id">
-		<p class="masthead__role">Software Engineer (Frontend) from Zagreb, Croatia</p>
-		<p class="masthead__links screen-only">
-			<a href="https://github.com/dsasko" target="_blank" rel="noopener">GitHub</a>
-			<a href="https://linkedin.com/in/dsasko" target="_blank" rel="noopener">LinkedIn</a>
-		</p>
-	</div>
+    <div class="masthead__id">
+      <p class="masthead__role">Software Engineer (Frontend) from Zagreb, Croatia</p>
+      <p class="masthead__links screen-only">
+        <a href="https://github.com/dsasko" target="_blank" rel="noopener">
+          GitHub
+        </a>
+        <a href="https://linkedin.com/in/dsasko" target="_blank" rel="noopener">
+          LinkedIn
+        </a>
+      </p>
+    </div>
 
-	<div class="masthead__actions screen-only">
-		<a class="btn btn--primary" href="mailto:denis.sasko@gmail.com">Email me</a>
-		<button class="btn btn--quiet" type="button" data-js="print">
-			<svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"><path d="M5.5 7V2.75h9V7M5.5 14.5H3.25V7.75h13.5v6.75H14.5M5.5 11.5h9v5.75h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
-			Print CV
-		</button>
-	</div>
+    <div class="masthead__actions screen-only">
+      <a class="btn btn--primary" href="mailto:denis.sasko@gmail.com">
+        Email me
+      </a>
+      <button class="btn btn--quiet" type="button" data-js="print">
+        <svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18">
+          <path
+            d="M5.5 7V2.75h9V7M5.5 14.5H3.25V7.75h13.5v6.75H14.5M5.5 11.5h9v5.75h-9z"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linejoin="round"
+          />
+        </svg>
+        Print CV
+      </button>
+    </div>
 
-	<dl class="masthead__contact print-only">
-		<dt>E-mail</dt><dd>denis.sasko@gmail.com</dd>
-		<dt>Phone</dt><dd>+385 91 192 6677</dd>
-		<dt>Born</dt><dd>23 October 1987, Koprivnica, Croatia</dd>
-		<dt>Address</dt><dd>Zagrebačka avenija 106, Zagreb, Croatia</dd>
-		<dt>GitHub</dt><dd>github.com/dsasko</dd>
-		<dt>LinkedIn</dt><dd>linkedin.com/in/dsasko</dd>
-	</dl>
-</header>
+    <dl class="masthead__contact print-only">
+      <dt>E-mail</dt>
+      <dd>denis.sasko@gmail.com</dd>
+      <dt>Phone</dt>
+      <dd>+385 91 192 6677</dd>
+      <dt>Born</dt>
+      <dd>23 October 1987, Koprivnica, Croatia</dd>
+      <dt>Address</dt>
+      <dd>Zagrebačka avenija 106, Zagreb, Croatia</dd>
+      <dt>GitHub</dt>
+      <dd>github.com/dsasko</dd>
+      <dt>LinkedIn</dt>
+      <dd>linkedin.com/in/dsasko</dd>
+    </dl>
+  </header>
 
-<section class="route wrap" aria-labelledby="route-title">
-	<h2 id="route-title" class="visually-hidden">Career route, 2010 to today</h2>
-	<RouteProfile />
-	<p class="route__caption">
-		<b class="num">{yearsOnTheRoad}</b> years, <b class="num">{roles.length}</b> roles.
-		The line climbs with every new technology used to ship solutions.
-	</p>
-</section>
+  <section class="route wrap" aria-labelledby="route-title">
+    <h2 id="route-title" class="visually-hidden">
+      Career route, 2010 to today
+    </h2>
+    <RouteProfile />
+    <p class="route__caption">
+      <b class="num">{yearsOnTheRoad}</b> years, <b class="num">{roles.length}</b> roles. The line
+      climbs with every new technology used to ship solutions.
+    </p>
+  </section>
 
-<main>
+  <main>
+    <section class="section wrap" aria-labelledby="about">
+      <h2 id="about" class="section__title">
+        A{' '}
+        <span title="bit">
+          byte
+          <span class="bit">
+            /<sup>8</sup>
+          </span>
+        </span>{' '}
+        about me
+      </h2>
+      <div class="section__body prose">
+        <p>
+          I began my professional journey as a designer, but it didn't take long for me to realize
+          that programming was my true passion. I still enjoy experimenting with design tools and I
+          can't help but dive into the source code of any SVG that crosses my path.
+        </p>
+        <p>
+          JavaScript is my preferred language, and I use it for most of my programming tasks. I'm
+          particularly interested in performance, optimization and exploring how to make systems run
+          more efficiently.
+        </p>
+        <p>
+          I'm a hacker and tinkerer at heart and love to spend my time learning and problem-solving.
+          My experience also extends beyond frontend development to backend technologies, search
+          engine optimization, server configuration, network setup, 3D modeling, and 3D printing, to
+          name a few.
+        </p>
+        <p>
+          Currently, I work as a Software Engineer at{' '}
+          <a href="https://super.xyz/" target="_blank" rel="noopener noreferrer">
+            Super Technologies
+          </a>
+          , as part of the player generosity team. Super Technologies is a pioneer in sports betting
+          in the region with presence throughout Europe and the Americas. Part of my role there is
+          AI adoption: bringing AI-assisted development tools like Claude and Cursor into our
+          everyday engineering work.
+        </p>
+        <p>Outside of work, I find joy in:</p>
+        <ul class="dash-list">
+          <li>Spending time with my family</li>
+          <li>3D modelling and printing</li>
+          <li>Watching MMA</li>
+          <li>Playing Defense of the Ancients 2</li>
+        </ul>
+      </div>
+    </section>
 
-	<section class="section wrap" aria-labelledby="about">
-		<h2 id="about" class="section__title">A <span title="bit">byte<span class="bit">/<sup>8</sup></span></span> about me</h2>
-		<div class="section__body prose">
-			<p>
-				I began my professional journey as a designer, but it didn't take long for me to realize that programming was my true passion. I still enjoy experimenting with design tools and I can't help but dive into the source code of any SVG that crosses my path.
-			</p>
-			<p>
-				JavaScript is my preferred language, and I use it for most of my programming tasks. I'm particularly interested in performance, optimization and exploring how to make systems run more efficiently.
-			</p>
-			<p>
-				I'm a hacker and tinkerer at heart and love to spend my time learning and problem-solving. My experience also extends beyond frontend development to backend technologies, search engine optimization, server configuration, network setup, 3D modeling, and 3D printing, to name a few.
-			</p>
-			<p>
-				Currently, I work as a Software Engineer at <a href="https://super.xyz/" target="_blank" rel="noopener noreferrer">Super Technologies</a>, as part of the player generosity team.
-				Super Technologies is a pioneer in sports betting in the region with presence throughout Europe and the Americas.
-				Part of my role there is AI adoption: bringing AI-assisted development tools like Claude and Cursor into our everyday engineering work.
-			</p>
-			<p>Outside of work, I find joy in:</p>
-			<ul class="dash-list">
-				<li>Spending time with my family</li>
-				<li>3D modelling and printing</li>
-				<li>Watching MMA</li>
-				<li>Playing Defense of the Ancients 2</li>
-			</ul>
-		</div>
-	</section>
+    <section class="section section--work wrap" aria-labelledby="work">
+      <div class="section__title work-rail">
+        <h2 id="work">Work experience</h2>
+        <div class="work-rail__map screen-only">
+          <RouteProfile only={['compact']} suffix="rail" decorative />
+        </div>
+      </div>
+      <ol class="section__body jobs">
+        {workList.map((role) => (
+          <li class="job" id={`role-${role.id}`} data-role={role.id}>
+            <p class="job__when num">{formatYears(role.start, role.end)}</p>
+            <div class="job__body">
+              <h3 class="job__what">
+                {role.title} <span class="job__at">@ {role.company}</span>
+              </h3>
+              <p class="job__where">{role.place}</p>
+              <p class="job__desc">{role.desc}</p>
+              {role.responsibilities.length > 0 && (
+                <ul class="dash-list job__resp" aria-label="Responsibilities">
+                  {role.responsibilities.map((item) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+              )}
+              {role.stack.length > 0 && (
+                <p class="job__stack">
+                  <span class="visually-hidden">Stack: </span>
+                  {role.stack.map((tech) => (
+                    <span class:list={['tech', { 'tech--new': role.added.includes(tech) }]}>
+                      {tech}
+                    </span>
+                  ))}
+                </p>
+              )}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
 
-	<section class="section section--work wrap" aria-labelledby="work">
-		<div class="section__title work-rail">
-			<h2 id="work">Work experience</h2>
-			<div class="work-rail__map screen-only">
-				<RouteProfile only={["compact"]} suffix="rail" decorative />
-			</div>
-		</div>
-		<ol class="section__body jobs">
-			{workList.map((role) => (
-				<li class="job" id={`role-${role.id}`} data-role={role.id}>
-					<p class="job__when num">
-						{formatYears(role.start, role.end)}
-					</p>
-					<div class="job__body">
-						<h3 class="job__what">
-							{role.title} <span class="job__at">@ {role.company}</span>
-						</h3>
-						<p class="job__where">{role.place}</p>
-						<p class="job__desc">{role.desc}</p>
-						{role.responsibilities.length > 0 && (
-							<ul class="dash-list job__resp" aria-label="Responsibilities">
-								{role.responsibilities.map((item) => <li>{item}</li>)}
-							</ul>
-						)}
-						{role.stack.length > 0 && (
-							<p class="job__stack">
-								<span class="visually-hidden">Stack: </span>
-								{role.stack.map((tech) => (
-									<span class:list={["tech", { "tech--new": role.added.includes(tech) }]}>{tech}</span>
-								))}
-							</p>
-						)}
-					</div>
-				</li>
-			))}
-		</ol>
-	</section>
+    <section class="section wrap" aria-labelledby="projects">
+      <h2 id="projects" class="section__title">
+        Latest projects
+      </h2>
+      <ul class="section__body projects">
+        <li>
+          <a
+            href="https://superbet.rs/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="project__link --url"
+          >
+            Superbet.rs
+          </a>
+          <p>
+            Working on one of the largest sports betting platforms in the region, with a focus on
+            generosity and loyalty experiences
+          </p>
+        </li>
+        <li>
+          <a
+            href="https://productive.io/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="project__link --url"
+          >
+            Productive.io
+          </a>
+          <p>Led and developed features for one of the best Croatian startups</p>
+        </li>
+        <li>
+          <a
+            href="https://www.franck.eu/en/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="project__link --url"
+          >
+            Franck.eu
+          </a>
+          <p>
+            Collaboration with the awesome team at{' '}
+            <a href="https://www.shape404.agency/" target="_blank" rel="noopener noreferrer">
+              SHAPE
+            </a>
+          </p>
+        </li>
+        <li>
+          <a
+            href="https://www.bik-travel.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="project__link --url"
+          >
+            Bik-travel.com
+          </a>
+          <p>
+            Collaboration with the very talented{' '}
+            <a href="https://dribbble.com/JankoBertosa" target="_blank" rel="noopener noreferrer">
+              Janko Bertoša
+            </a>
+          </p>
+        </li>
+      </ul>
+    </section>
 
-	<section class="section wrap" aria-labelledby="projects">
-		<h2 id="projects" class="section__title">Latest projects</h2>
-		<ul class="section__body projects">
-			<li>
-				<a href="https://superbet.rs/" target="_blank" rel="noopener noreferrer" class="project__link --url">Superbet.rs</a>
-				<p>Working on one of the largest sports betting platforms in the region, with a focus on generosity and loyalty experiences</p>
-			</li>
-			<li>
-				<a href="https://productive.io/" target="_blank" rel="noopener noreferrer" class="project__link --url">Productive.io</a>
-				<p>Led and developed features for one of the best Croatian startups</p>
-			</li>
-			<li>
-				<a href="https://www.franck.eu/en/" target="_blank" rel="noopener noreferrer" class="project__link --url">Franck.eu</a>
-				<p>Collaboration with the awesome team at <a href="https://www.shape404.agency/" target="_blank" rel="noopener noreferrer">SHAPE</a></p>
-			</li>
-			<li>
-				<a href="https://www.bik-travel.com/" target="_blank" rel="noopener noreferrer" class="project__link --url">Bik-travel.com</a>
-				<p>Collaboration with the very talented <a href="https://dribbble.com/JankoBertosa" target="_blank" rel="noopener noreferrer">Janko Bertoša</a></p>
-			</li>
-		</ul>
-	</section>
+    <section class="section wrap" aria-labelledby="stack">
+      <h2 id="stack" class="section__title">
+        Preferred tools
+      </h2>
+      <dl class="section__body facts">
+        <dt>Languages</dt>
+        <dd>TypeScript, HTML, SCSS, SVG</dd>
+        <dt>Frontend</dt>
+        <dd>Vue, React, Astro</dd>
+        <dt>Backend</dt>
+        <dd>Node, Bun, PHP</dd>
+        <dt>Tooling</dt>
+        <dd>Git, Playwright, Vite</dd>
+        <dt>AI</dt>
+        <dd>Claude, Cursor, T3</dd>
+        <dt>Design</dt>
+        <dd>Figma, Affinity</dd>
+        <dt>Homelab</dt>
+        <dd>Proxmox, Docker</dd>
+      </dl>
+    </section>
 
-	<section class="section wrap" aria-labelledby="stack">
-		<h2 id="stack" class="section__title">Preferred tools</h2>
-		<dl class="section__body facts">
-			<dt>Languages</dt><dd>TypeScript, HTML, SCSS, SVG</dd>
-			<dt>Frontend</dt><dd>Vue, React, Astro</dd>
-			<dt>Backend</dt><dd>Node, Bun, PHP</dd>
-			<dt>Tooling</dt><dd>Git, Playwright, Vite</dd>
-			<dt>AI</dt><dd>Claude, Cursor, T3</dd>
-			<dt>Design</dt><dd>Figma, Affinity</dd>
-			<dt>Homelab</dt><dd>Proxmox, Docker</dd>
-		</dl>
-	</section>
+    <section class="section wrap" aria-labelledby="education">
+      <h2 id="education" class="section__title">
+        Education
+      </h2>
+      <ul class="section__body entries">
+        <li>
+          <strong>Zagreb University of Applied Sciences (TVZ)</strong>
+          <p>Bachelor of Information Technology, E-Commerce/Electronic Commerce</p>
+        </li>
+        <li>
+          <strong>
+            High school of Natural Sciences and Mathematics, I. Z. Dijankovečkoga, Križevci
+          </strong>
+          <p>Certificate of graduation</p>
+        </li>
+      </ul>
+    </section>
 
-	<section class="section wrap" aria-labelledby="education">
-		<h2 id="education" class="section__title">Education</h2>
-		<ul class="section__body entries">
-			<li>
-				<strong>Zagreb University of Applied Sciences (TVZ)</strong>
-				<p>Bachelor of Information Technology, E-Commerce/Electronic Commerce</p>
-			</li>
-			<li>
-				<strong>High school of Natural Sciences and Mathematics, I. Z. Dijankovečkoga, Križevci</strong>
-				<p>Certificate of graduation</p>
-			</li>
-		</ul>
-	</section>
+    <section class="section wrap" aria-labelledby="certification">
+      <h2 id="certification" class="section__title">
+        Certification
+      </h2>
+      <ul class="section__body entries">
+        <li>
+          <strong>TestDome JavaScript Certification, April 2022</strong>
+          <p>Ranking in the top 10%</p>
+        </li>
+        <li>
+          <strong>Senior Engineer to Lead: Grow and thrive in the role, July 2024</strong>
+          <p>Certificate of completion</p>
+        </li>
+      </ul>
+    </section>
 
-	<section class="section wrap" aria-labelledby="certification">
-		<h2 id="certification" class="section__title">Certification</h2>
-		<ul class="section__body entries">
-			<li>
-				<strong>TestDome JavaScript Certification, April 2022</strong>
-				<p>Ranking in the top 10%</p>
-			</li>
-			<li>
-				<strong>Senior Engineer to Lead: Grow and thrive in the role, July 2024</strong>
-				<p>Certificate of completion</p>
-			</li>
-		</ul>
-	</section>
+    <section class="section wrap" aria-labelledby="languages">
+      <h2 id="languages" class="section__title">
+        Languages
+      </h2>
+      <dl class="section__body languages">
+        <div>
+          <dt>Croatian</dt>
+          <dd>Native</dd>
+        </div>
+        <div>
+          <dt>English</dt>
+          <dd>Professional working proficiency</dd>
+        </div>
+        <div>
+          <dt>German</dt>
+          <dd>Limited working proficiency</dd>
+        </div>
+      </dl>
+    </section>
 
-	<section class="section wrap" aria-labelledby="languages">
-		<h2 id="languages" class="section__title">Languages</h2>
-		<dl class="section__body languages">
-			<div><dt>Croatian</dt><dd>Native</dd></div>
-			<div><dt>English</dt><dd>Professional working proficiency</dd></div>
-			<div><dt>German</dt><dd>Limited working proficiency</dd></div>
-		</dl>
-	</section>
+    <section class="section section--contact wrap screen-only" aria-labelledby="contact">
+      <h2 id="contact" class="section__title">
+        Get in touch
+      </h2>
+      <div class="section__body contact">
+        <a class="contact__mail" href="mailto:denis.sasko@gmail.com">
+          denis.sasko@gmail.com
+        </a>
+        <p class="contact__meta">Based in Zagreb, Croatia</p>
+        <p class="contact__links">
+          <a href="https://github.com/dsasko" target="_blank" rel="noopener">
+            GitHub
+          </a>
+          <a href="https://linkedin.com/in/dsasko" target="_blank" rel="noopener">
+            LinkedIn
+          </a>
+          <button class="link-button" type="button" data-js="print">
+            Print this page as a CV
+          </button>
+        </p>
+      </div>
+    </section>
+  </main>
 
-	<section class="section section--contact wrap screen-only" aria-labelledby="contact">
-		<h2 id="contact" class="section__title">Get in touch</h2>
-		<div class="section__body contact">
-			<a class="contact__mail" href="mailto:denis.sasko@gmail.com">denis.sasko@gmail.com</a>
-			<p class="contact__meta">
-				Based in Zagreb, Croatia
-			</p>
-			<p class="contact__links">
-				<a href="https://github.com/dsasko" target="_blank" rel="noopener">GitHub</a>
-				<a href="https://linkedin.com/in/dsasko" target="_blank" rel="noopener">LinkedIn</a>
-				<button class="link-button" type="button" data-js="print">Print this page as a CV</button>
-			</p>
-		</div>
-	</section>
-
-</main>
-
-<footer class="footer wrap">
-	<p class="screen-only">© {currentYear} dsasko.github.io</p>
-	<p class="print-only">
-		This resume is a printed version of my website. Try it out yourself at <a href="https://dsasko.github.io/">dsasko.github.io</a>.
-		Generated on <b data-js="generated-on">{new Date().toLocaleDateString("en-US")}</b>.
-	</p>
-</footer>
+  <footer class="footer wrap">
+    <p class="screen-only">© {currentYear} dsasko.github.io</p>
+    <p class="print-only">
+      This resume is a printed version of my website. Try it out yourself at{' '}
+      <a href="https://dsasko.github.io/">dsasko.github.io</a>. Generated on{' '}
+      <b data-js="generated-on">{new Date().toLocaleDateString('en-US')}</b>.
+    </p>
+  </footer>
 </BaseLayout>
