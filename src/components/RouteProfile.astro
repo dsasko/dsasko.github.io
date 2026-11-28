@@ -127,7 +127,23 @@ function geometry(l: Layout) {
 	const lastY = y(prev);
 	// NOWX is swapped for the visitor's own "today" in the browser.
 	const routeTpl = `${head} LNOWX ${lastY}`;
-	const areaTpl = `${routeTpl} LNOWX ${l.yBase} L${x(careerStartYear)} ${l.yBase} Z`;
+	// Hatching under the route: one horizontal line every 5 units, as a single plain path.
+	// (An SVG <pattern> fill looked the same but is slow to repaint, especially in Safari.)
+	// The route only ever climbs, so each line runs from where it reaches that height to today.
+	const hatchRows: string[] = [];
+	for (let hy = Math.ceil((lastY - 0.5) / 5) * 5 + 0.5; hy < l.yBase; hy += 5) {
+		let startX = pts[pts.length - 1][0];
+		for (let k = 1; k < pts.length; k++) {
+			const [ax, ay] = pts[k - 1];
+			const [bx, by] = pts[k];
+			if (by <= hy) {
+				startX = ay === by ? ax : ax + ((ay - hy) / (ay - by)) * (bx - ax);
+				break;
+			}
+		}
+		hatchRows.push(`M${r1(startX)} ${hy}HNOWX`);
+	}
+	const areaTpl = hatchRows.join("");
 
 	const nowX = x(nowT);
 	const fill = (tpl: string) => tpl.replaceAll("NOWX", String(nowX));
@@ -175,23 +191,17 @@ const linkTab = decorative ? -1 : undefined;
 >
 	{layouts.map((l) => {
 		const g = geometry(l);
-		const patternId = `contour-${l.key}-${suffix}`;
 		const plotMid = (l.yTop + l.yBase) / 2;
 		return (
+			<div class={`route__frame route__svg--${l.key}`}>
 			<svg
-				class={`route__svg route__svg--${l.key}`}
+				class="route__svg"
 				viewBox={`0 0 ${l.width} ${l.height}`}
 				data-pad-l={l.padL}
 				data-plot-w={g.plotW}
 				role={decorative ? undefined : "group"}
 				aria-label={decorative ? undefined : `Career route from ${careerStartYear} to today. Height shows technologies shipped in production, from ${climbs[0].total} at the start to ${totalTechnologies} today.`}
 			>
-				<defs>
-					<pattern id={patternId} width="6" height="5" patternUnits="userSpaceOnUse">
-						<line x1="0" y1="0.5" x2="6" y2="0.5" class="route__hatch" />
-					</pattern>
-				</defs>
-
 				<text class="route__axis-title" transform={`translate(${l.smallSize} ${plotMid}) rotate(-90)`} text-anchor="middle" font-size={l.smallSize - 0.5} aria-hidden="true">technologies shipped</text>
 
 				{g.contours.map((c) => (
@@ -201,7 +211,7 @@ const linkTab = decorative ? -1 : undefined;
 					</g>
 				))}
 
-				<path class="route__area" d={g.fill(g.areaTpl)} data-tpl-d={g.areaTpl} fill={`url(#${patternId})`} aria-hidden="true" />
+				<path class="route__hatch" d={g.fill(g.areaTpl)} data-tpl-d={g.areaTpl} aria-hidden="true" />
 				<line class="route__baseline" x1={l.padL} x2={l.width - l.padR} y1={l.yBase} y2={l.yBase} aria-hidden="true" />
 				<path class="route__line" d={g.fill(g.routeTpl)} data-tpl-d={g.routeTpl} pathLength="1" aria-hidden="true" />
 
@@ -219,7 +229,6 @@ const linkTab = decorative ? -1 : undefined;
 				{g.labels.map(({ role, x: lx, yTarget }) => (
 					<g class="route__stop" data-role={role.id} data-jump={role.id} role={decorative ? undefined : "button"} tabindex={linkTab ?? 0} aria-label={decorative ? undefined : `${role.company}, ${describe(role.start, role.end)}`}>
 						<line class="route__leader" x1={lx} x2={lx} y1={l.labelBottom + 5} y2={r1(yTarget - 3.5)} />
-						<line class="route__draw route__leader-draw" x1={lx} x2={lx} y1={r1(yTarget - 3.5)} y2={l.labelBottom + 5} style={`--len: ${r1(yTarget - 8.5 - l.labelBottom)}`} />
 						<circle class="route__node" cx={lx} cy={yTarget} r="3.5" />
 						<text class="route__label" transform={`translate(${lx + l.labelSize * 0.36} ${l.labelBottom}) rotate(-90)`} font-size={l.labelSize}>{role.short}</text>
 						<rect class="route__hit" x={lx - 10} y="0" width="20" height={l.labelBottom + 8} />
@@ -230,7 +239,6 @@ const linkTab = decorative ? -1 : undefined;
 				{g.bands.map((b) => (
 					<g class="route__band" data-role={b.role.id} data-jump={b.role.id} data-also={b.also.join(" ") || undefined} aria-hidden="true">
 						<rect x={b.x0} y={l.yBands} width={b.w} height="6" data-x0={b.open ? b.x0 : undefined} />
-						<line class="route__draw route__band-draw" x1={b.x0} x2={r1(b.x0 + b.w)} y1={l.yBands + 3} y2={l.yBands + 3} style={`--len: ${b.w}`} data-now-x2={b.open ? "" : undefined} />
 					</g>
 				))}
 
@@ -239,7 +247,6 @@ const linkTab = decorative ? -1 : undefined;
 					return (
 						<g class="route__track" data-role={role.id} data-jump={role.id} role={decorative ? undefined : "button"} tabindex={linkTab ?? 0} aria-label={decorative ? undefined : `${role.company}, own studio, ${describe(role.start, role.end)}`}>
 							<line class="route__track-line" x1={x0} x2={g.nowX} y1={l.yTrack} y2={l.yTrack} data-now-x2 />
-							<line class="route__draw route__track-draw" x1={x0} x2={g.nowX} y1={l.yTrack} y2={l.yTrack} style={`--len: ${r1(g.nowX - x0)}`} data-now-x2 />
 							<circle cx={x0} cy={l.yTrack} r="3.5" />
 							<text x={x0 + 10} y={l.yTrack - 9} font-size={l.smallSize}>{l.trackLabel}</text>
 						</g>
@@ -251,6 +258,24 @@ const linkTab = decorative ? -1 : undefined;
 					<circle cx="0" cy={g.lastY} r="7" />
 				</g>
 			</svg>
+
+			{/*
+			  Highlight lines live in their own light SVG on a separate layer. Their draw-in
+			  animation then repaints only these few lines, not the whole hatched chart.
+			*/}
+			<svg class="route__svg route__fx" viewBox={`0 0 ${l.width} ${l.height}`} data-pad-l={l.padL} data-plot-w={g.plotW} aria-hidden="true">
+				{g.labels.map(({ role, x: lx, yTarget }) => (
+					<line class="route__draw route__leader-draw" data-role={role.id} x1={lx} x2={lx} y1={r1(yTarget - 3.5)} y2={l.labelBottom + 5} style={`--len: ${r1(yTarget - 8.5 - l.labelBottom)}`} />
+				))}
+				{g.bands.map((b) => (
+					<line class="route__draw route__band-draw" data-role={b.role.id} data-also={b.also.join(" ") || undefined} x1={b.x0} x2={r1(b.x0 + b.w)} y1={l.yBands + 3} y2={l.yBands + 3} style={`--len: ${b.w}`} data-now-x2={b.open ? "" : undefined} />
+				))}
+				{parallel.map((role) => {
+					const x0 = g.x(role.start);
+					return <line class="route__draw route__track-draw" data-role={role.id} x1={x0} x2={g.nowX} y1={l.yTrack} y2={l.yTrack} style={`--len: ${r1(g.nowX - x0)}`} data-now-x2 />;
+				})}
+			</svg>
+			</div>
 		);
 	})}
 </div>

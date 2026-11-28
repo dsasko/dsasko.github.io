@@ -4,6 +4,19 @@
 	padding-top: 8px;
 }
 
+.route__frame {
+	position: relative;
+}
+
+/* Overlay for the animated highlight lines: own compositor layer, never takes clicks. */
+.route__fx {
+	position: absolute;
+	inset: 0;
+	height: 100%;
+	pointer-events: none;
+	will-change: transform;
+}
+
 .route__svg {
 	display: block;
 	width: 100%;
@@ -37,9 +50,10 @@
 }
 
 .route__hatch {
+	fill: none;
 	stroke: var(--ink);
 	stroke-width: 1;
-	opacity: 0.32;
+	stroke-opacity: 0.32;
 }
 
 .route__contour line {
@@ -126,10 +140,6 @@
 		font-stretch: 78%;
 	}
 
-	.route__leader-draw {
-		stroke-width: 1.5;
-	}
-
 	&.is-active,
 	&:focus-visible {
 		.route__label {
@@ -158,9 +168,17 @@
 	opacity: 0.3;
 }
 
+.route__leader-draw {
+	stroke-width: 1.5;
+}
+
 .route__band-draw {
 	stroke-width: 6;
 	stroke-linecap: butt;
+}
+
+.route__track-draw {
+	stroke-width: 3;
 }
 
 .route__track {
@@ -170,10 +188,6 @@
 		stroke: var(--ink);
 		stroke-width: 1.5;
 		stroke-dasharray: 6 4;
-	}
-
-	.route__track-draw {
-		stroke-width: 3;
 	}
 
 	circle {
@@ -214,8 +228,7 @@
 	stroke-dashoffset: var(--len);
 	transition: stroke-dashoffset 180ms ease-in-out;
 
-	.is-active > &,
-	:focus-visible > & {
+	&.is-active {
 		stroke-dashoffset: 0;
 	}
 

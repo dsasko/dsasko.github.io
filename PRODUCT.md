@@ -21,7 +21,7 @@ A career since 2010 that builds on itself: web developer at small studios (2010)
 ## Operating Context
 - Visitors arrive from LinkedIn, GitHub, job applications and client referrals.
 - Print/PDF is the main use: the page must paginate cleanly on A4/Letter, keep link URLs visible, and stamp the generation date.
-- Static Astro site deployed to GitHub Pages (dsasko.github.io). GTM and PostHog analytics load in production.
+- Static Astro site deployed to GitHub Pages (dsasko.github.io). Rybbit analytics (self-hosted, rybbit.nnx.duckdns.org) loads in production only.
 
 ## Capabilities and Constraints
 - Single page: `src/pages/index.astro`, layout in `src/layouts/BaseLayout.astro`, SCSS in `src/styles/`.
