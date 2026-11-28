@@ -33,76 +33,10 @@ const versionId = '20241007v2';
   </head>
   <body>
     <slot />
-    <script is:inline>
-      (function () {
-        const dateFormattingOptions = {
-          year: 'numeric',
-          month: 'long',
-          day: 'numeric',
-        };
-        const currentDate = new Date();
-        document.querySelectorAll('[data-js="generated-on"]').forEach((elem) => {
-          elem.textContent = currentDate.toLocaleDateString('en-US', dateFormattingOptions);
-        });
-
-        document.querySelectorAll('[data-js="print"]').forEach((button) => {
-          button.addEventListener('click', () => window.print());
-        });
-
-        // Chart roles scroll to their job without adding a #hash to the URL.
-        const jumpTo = (id) => {
-          const job = document.getElementById(`role-${id}`);
-          if (job) job.scrollIntoView({ block: 'start' });
-        };
-        document.addEventListener('click', (e) => {
-          const target = e.target.closest && e.target.closest('[data-jump]');
-          if (target) jumpTo(target.dataset.jump);
-        });
-        document.addEventListener('keydown', (e) => {
-          if (e.key !== 'Enter' && e.key !== ' ') return;
-          const target = e.target.closest && e.target.closest('[data-jump][tabindex="0"]');
-          if (!target) return;
-          e.preventDefault();
-          jumpTo(target.dataset.jump);
-        });
-
-        // Highlight the role currently at the top of the viewport, on the route and in the list.
-        let activeId = null;
-        const setActive = (id) => {
-          if (id === activeId) return;
-          activeId = id;
-          document
-            .querySelectorAll('[data-role].is-active')
-            .forEach((el) => el.classList.remove('is-active'));
-          if (id)
-            document
-              .querySelectorAll(`[data-role="${id}"], [data-also~="${id}"]`)
-              .forEach((el) => el.classList.add('is-active'));
-        };
-
-        const jobs = [...document.querySelectorAll('.job[data-role]')];
-        const jobList = document.querySelector('.jobs');
-        let frame = 0;
-        const update = () => {
-          frame = 0;
-          if (!jobs.length) return;
-          // A role is current once its top crosses this line, until the next one does.
-          const line = Math.min(window.innerHeight * 0.3, 240);
-          let current = null;
-          for (const job of jobs) {
-            if (job.getBoundingClientRect().top <= line) current = job;
-            else break;
-          }
-          if (current && jobList.getBoundingClientRect().bottom < line) current = null;
-          setActive(current ? current.dataset.role : null);
-        };
-        const schedule = () => {
-          if (!frame) frame = requestAnimationFrame(update);
-        };
-        window.addEventListener('scroll', schedule, { passive: true });
-        window.addEventListener('resize', schedule, { passive: true });
-        update();
-      })();
+    <script>
+      import '../scripts/generated-on';
+      import '../scripts/print-buttons';
+      import '../scripts/role-highlight';
     </script>
   </body>
 </html>

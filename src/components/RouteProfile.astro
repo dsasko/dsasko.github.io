@@ -6,13 +6,11 @@ type LayoutKey = 'wide' | 'compact' | 'print';
 interface Props {
   /** Which renditions to output. Defaults to all three. */
   only?: LayoutKey[];
-  /** Keeps ids unique when the route appears more than once on the page. */
-  suffix?: string;
   /** A repeat of the main chart: hidden from assistive tech and the tab order. */
   decorative?: boolean;
 }
 
-const { only = ['wide', 'compact', 'print'], suffix = 'main', decorative = false } = Astro.props;
+const { only = ['wide', 'compact', 'print'], decorative = false } = Astro.props;
 
 interface Layout {
   key: LayoutKey;
@@ -426,39 +424,6 @@ const linkTab = decorative ? -1 : undefined;
   })}
 </div>
 
-<script is:inline>
-  // Move "you are here" (and everything still ongoing) to the visitor's today.
-  (function () {
-    const d = new Date();
-    const t = d.getFullYear() + (d - new Date(d.getFullYear(), 0, 1)) / (365.25 * 864e5);
-    document.querySelectorAll('[data-js="route"]:not([data-placed])').forEach((chart) => {
-      chart.setAttribute('data-placed', '');
-      const start = +chart.dataset.start;
-      const end = +chart.dataset.end;
-      chart.querySelectorAll('svg').forEach((svg) => {
-        const padL = +svg.dataset.padL;
-        const plotW = +svg.dataset.plotW;
-        const nx = Math.round((padL + Math.min(1, (t - start) / (end - start)) * plotW) * 10) / 10;
-        svg.querySelectorAll('[data-tpl-d]').forEach((el) => {
-          el.setAttribute('d', el.dataset.tplD.split('NOWX').join(nx));
-        });
-        svg.querySelectorAll('[data-now-x2]').forEach((el) => {
-          el.setAttribute('x2', nx);
-          // Draw lines animate over their real length, so keep it in step with "today".
-          if (el.style.getPropertyValue('--len')) {
-            el.style.setProperty(
-              '--len',
-              Math.max(Math.round((nx - +el.getAttribute('x1')) * 10) / 10, 0),
-            );
-          }
-        });
-        svg.querySelectorAll('[data-x0]').forEach((el) => {
-          el.setAttribute('width', Math.max(nx - +el.dataset.x0, 2));
-        });
-        svg.querySelectorAll('[data-now-move]').forEach((el) => {
-          el.style.transform = `translateX(${nx}px)`;
-        });
-      });
-    });
-  })();
+<script>
+  import '../scripts/route-today';
 </script>

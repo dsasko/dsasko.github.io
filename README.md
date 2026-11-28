@@ -11,6 +11,16 @@ npm ci
 npm run dev
 ```
 
+## Code style
+
+Prettier formats everything (2 spaces, single quotes, semicolons, trailing commas on multiline lists); ESLint checks the JS/TS, including scripts in `.astro` files.
+
+```sh
+npm run fix           # format + auto-fix lint issues
+npm run lint          # report lint issues
+npm run format:check  # report unformatted files
+```
+
 ## Build
 
 ```sh
