@@ -12,13 +12,14 @@
 
     .pg-break {
         margin: 0;
+        break-after: page;
         page-break-after: always;
         visibility: hidden;
     }
 
     a.--url {
         &::after {
-            color: mix($text-color, white, 60);
+            color: $text-color-light;
             content: ' (' attr(href) ')';
             display: inline-block;
             text-decoration: none;
@@ -46,15 +47,18 @@
                 padding-bottom: 0;
 
                 > * {
-                    flex: 0;
-                    white-space: nowrap;
+                    flex: 0 1 auto;
+                    white-space: normal;
                 }
             }
 
-            .smiley-wrapper {
-                padding: 0;
-                margin-right: 40px;
+            .profile-photo-frame {
+                width: 132px;
+                flex: 0 0 132px;
+                border-width: 4px;
+                margin-right: 28px;
                 margin-bottom: 0;
+                box-shadow: none;
             }
 
             .title {
