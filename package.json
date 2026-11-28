@@ -1,0 +1,16 @@
+{
+  "name": "dsasko-github-io",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "^7.4.13",
+    "sass": "^1.108.2"
+  }
+}

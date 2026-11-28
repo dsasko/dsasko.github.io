@@ -1,7 +1,10 @@
 ---
-layout: default
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const currentYear = new Date().getFullYear();
 ---
 
+<BaseLayout>
 <div class="main main--left">
 	<div class="flex flex--vertical">
 		<div>
@@ -14,8 +17,8 @@ layout: default
 			<h1 class="title">Denis Šaško</h1>
 			<h2 class="subtitle">Software Engineer (Frontend) from Zagreb, Croatia</h2>
 			<div class="pages">
-				<a href="https://github.com/{{ site.github_username }}" target="_blank" rel="noopener" class="--url">Github</a>
-				<a href="https://linkedin.com/in/{{ site.linkedin_username }}" target="_blank" rel="noopener" class="--url">LinkedIn</a>
+				<a href="https://github.com/dsasko" target="_blank" rel="noopener" class="--url">Github</a>
+				<a href="https://linkedin.com/in/dsasko" target="_blank" rel="noopener" class="--url">LinkedIn</a>
 			</div>
 		</div>
 	</div>
@@ -372,14 +375,15 @@ layout: default
 
 		<hr> <!-- -- -->
 
-		<p class="copy screen-only">Copyright {{ site.time | date: '%Y' }} <span class="text-blue">&copy;</span> {{ site.domain }}</p>
+		<p class="copy screen-only">Copyright {currentYear} <span class="text-blue">&copy;</span> dsasko.github.io</p>
 
 		<p class="copy print-only">
 			This resume is a printed version of my website.
-			Try it out yourself at <a href="{{ site.url }}" target="_blank">{{ site.domain }}</a><br>
-			<span class="text-smaller">Generated on <b data-js="generated-on">{{ site.time | date: '%Y/%m/%d' }}</b></span>
+			Try it out yourself at <a href="https://dsasko.github.io/" target="_blank">dsasko.github.io</a><br>
+			<span class="text-smaller">Generated on <b data-js="generated-on">{new Date().toLocaleDateString("en-US")}</b></span>
 		</p>
 
 	</div>
 
 </div>
+</BaseLayout>

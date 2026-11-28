@@ -180,9 +180,6 @@ pre {
  * Clearfix & Extendable Clearfix placeholder
  */
 .cf, %clearfix {
-
-    *zoom: 1;
-
     &:after,
     &:before {
         display: table;
