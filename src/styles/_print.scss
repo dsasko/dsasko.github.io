@@ -1,121 +1,274 @@
 @media not print {
+	.print-only {
+		display: none !important;
+	}
+}
 
-    .print-only {
-        display: none;
-    }
+@page {
+	margin: 13mm 14mm 14mm;
 }
 
 @media print {
-    .screen-only {
-        display: none;
-    }
+	.screen-only {
+		display: none !important;
+	}
 
-    .pg-break {
-        margin: 0;
-        break-after: page;
-        page-break-after: always;
-        visibility: hidden;
-    }
+	html {
+		-webkit-print-color-adjust: exact;
+		print-color-adjust: exact;
+		scroll-behavior: auto;
+	}
 
-    a.--url {
-        &::after {
-            color: $text-color-light;
-            content: ' (' attr(href) ')';
-            display: inline-block;
-            text-decoration: none;
-            margin-left: 10px;
-        }
-    }
+	body {
+		background: #fff;
+		font-size: 9.2pt;
+		line-height: 1.36;
+	}
 
-    html {
-        -webkit-print-color-adjust: exact !important;
-        print-color-adjust: exact !important;
+	.wrap {
+		max-width: none;
+		padding-inline: 0;
+	}
 
-        a {
-            color: $text-hover;
-            text-decoration: underline solid $text-hover--print 1px;
-        }
+	a {
+		color: var(--route-deep);
+		text-decoration-color: color-mix(in srgb, var(--route) 35%, transparent);
+	}
 
-        .main--left {
-            background: none;
-            position: static;
-            text-align: left;
-            
-            .flex {
-                flex-direction: row;
-                align-items: center;
-                padding-bottom: 0;
+	/* Header: photo, identity, contact column */
+	.masthead {
+		grid-template-columns: 25mm minmax(0, 1fr) auto;
+		grid-template-areas:
+			"photo name contact"
+			"photo id contact";
+		gap: 0 6mm;
+		align-items: end;
+		padding: 0 0 4mm;
+	}
 
-                > * {
-                    flex: 0 1 auto;
-                    white-space: normal;
-                }
-            }
+	.masthead__contact {
+		grid-area: contact;
+		align-self: end;
+	}
 
-            .profile-photo-frame {
-                width: 132px;
-                flex: 0 0 132px;
-                border-width: 4px;
-                margin-right: 28px;
-                margin-bottom: 0;
-                box-shadow: none;
-            }
+	.masthead__name {
+		font-size: 30pt;
+	}
 
-            .title {
-                color: $text-color;
-                margin-left: -2px; // Visually align title with left edge
-                margin-top: 0;
-            }
+	.masthead__role {
+		margin-top: 2mm;
+		font-size: 11.5pt;
+	}
 
-            .subtitle {
-                font-family: $base-font-family;
-                color: $text-color;
-                margin: 8px 0;
-                opacity: 1;
-            }
+	.masthead__contact {
+		display: grid;
+		grid-template-columns: auto auto;
+		gap: 0.2mm 4mm;
+		font-size: 8.4pt;
 
-            .pages {
-                display: flex;
-                flex-direction: column;
-                color: $text-color;
+		dt {
+			color: var(--muted);
+		}
 
-                a {
-                    float: left;
-                    clear: left;
-                    margin-left: 0;
-                    color: $text-hover;
-                    font-family: $base-font-family;
-                    text-decoration: underline solid $text-hover--print 1px;
-                }
-            }
-        }
+		dd {
+			font-weight: 600;
+		}
+	}
 
-        .main--right {
-            position: static;
-            width: auto;
+	/* Route strip */
+	.route {
+		padding-bottom: 1mm;
+	}
 
-            dl {
+	.route__chart {
+		padding-top: 1mm;
+	}
 
-                dt, dd {
-                    float: left;
-                    margin-top: 10px !important;
+	.route__svg--print {
+		display: block;
+	}
 
-                    &:first-of-type {
-                        margin-top: 0 !important;
-                    }
-                }
+	.route__svg--wide,
+	.route__svg--compact {
+		display: none;
+	}
 
-                dt {
-                    clear: both;
-                    margin-right: 20px;
-                }
-            }
-        }
+	.route__line {
+		animation: none;
+	}
 
-        hr {
-            height: 0;
-            background: none;
-            border-bottom: 1px dotted #ccc;
-        }
-    }
+	.route__draw {
+		display: none;
+	}
+
+	.route__caption {
+		margin-top: 1mm;
+		max-width: none;
+		font-size: 7.8pt;
+	}
+
+	/* Sections: title column + content column */
+	.section {
+		grid-template-columns: 33mm minmax(0, 1fr);
+		gap: 0 5mm;
+		padding-top: 3.2mm;
+
+		> .section__title,
+		> .section__body {
+			grid-column: auto;
+			border-top: 0.6pt solid var(--hairline);
+			padding-top: 2.4mm;
+		}
+
+		> .section__title {
+			position: static;
+		}
+	}
+
+	.section__title {
+		font-size: 13.5pt;
+		break-after: avoid;
+	}
+
+	.prose {
+		max-width: none;
+
+		> * + * {
+			margin-top: 0.55em;
+		}
+	}
+
+	.dash-list li {
+		padding-left: 4mm;
+
+		&::before {
+			top: 0.7em;
+			width: 2mm;
+			height: 0.75pt;
+			background: var(--muted);
+		}
+
+		& + li {
+			margin-top: 0.4mm;
+		}
+	}
+
+	/* Work */
+	.jobs {
+		gap: 2.6mm;
+	}
+
+	/* A long role may continue on the next page; its heading block never strands alone. */
+	.job {
+		grid-template-columns: 22mm minmax(0, 1fr);
+		gap: 0 4mm;
+		break-inside: auto;
+	}
+
+	.job__what,
+	.job__where,
+	.job__desc {
+		break-after: avoid;
+	}
+
+	.job li {
+		break-inside: avoid;
+	}
+
+	.job__alongside {
+		font-size: 7.6pt;
+	}
+
+	.job__when {
+		padding-top: 0.6mm;
+		font-size: 8.4pt;
+		color: var(--ink-soft);
+	}
+
+	.job__what {
+		font-size: 11pt;
+	}
+
+	.job__where {
+		font-size: 8.6pt;
+	}
+
+	.job__desc,
+	.job__resp {
+		max-width: none;
+		margin-top: 1mm;
+	}
+
+	.job__resp {
+		font-size: 8.8pt;
+	}
+
+	.job__stack {
+		margin-top: 1.2mm;
+		font-size: 8.6pt;
+	}
+
+	/* Projects keep their URLs visible on paper */
+	.projects {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 3mm 6mm;
+		break-inside: avoid;
+
+		p {
+			margin-top: 0.6mm;
+		}
+	}
+
+	.project__link {
+		font-size: 11pt;
+		text-decoration: none;
+	}
+
+	a.--url::after {
+		content: " " attr(href);
+		margin-left: 1.5mm;
+		font-size: 7.8pt;
+		font-weight: 400;
+		font-stretch: 100%;
+		color: var(--muted);
+	}
+
+	.facts {
+		grid-template-columns: 34mm minmax(0, 1fr);
+		gap: 0.8mm 4mm;
+		break-inside: avoid;
+
+		dd + dt {
+			margin-top: 0;
+		}
+	}
+
+	.entries {
+		gap: 1.8mm;
+		max-width: none;
+		break-inside: avoid;
+
+		p {
+			margin-top: 0.3mm;
+		}
+	}
+
+	.languages {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 0 5mm;
+		break-inside: avoid;
+
+		dt {
+			font-size: 10.5pt;
+		}
+	}
+
+	.footer {
+		margin-top: 3mm;
+		padding: 2.4mm 0 0;
+		font-size: 7.8pt;
+		text-align: right;
+		border-top-width: 0.6pt;
+		break-inside: avoid;
+	}
 }

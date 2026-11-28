@@ -1,41 +1,7 @@
 @charset "utf-8";
 
-
-// Our variables
-$base-font-family: "LatoLatinWeb", sans-serif;
-$base-font-size:   16px;
-$base-font-weight: 400;
-$small-font-size:  $base-font-size * 0.875;
-$base-line-height: 1.5;
-
-$spacing-unit:     30px;
-
-$text-color:       #2d2d2d;
-$text-color-light: #626b78;
-$sidebar-text-color: #49566a;
-$sidebar-link-color: #244792;
-$background-color: #e3e3e1;
-$background-color-light: #fefefe;
-$brand-color:      royalblue;
-$text-hover:       mix($text-color, $brand-color, 33);
-$text-hover--print: rgba($text-hover, 0.3);
-
-$grey-color:       #828282;
-$grey-color-light: lighten($grey-color, 40%);
-$grey-color-dark:  darken($grey-color, 25%);
-
-// Width of the content area
-$content-width:    1200px;
-
-$breakpoints: (small: 640px, medium: 768px, large: 1100px);
-$br-desktop: ("height>=600px", ">=1024px");
-
-
-// Import partials from `sass_dir` (defaults to `_sass`)
-@import
-    "include-media",
-    "fonts",
-    "base",
-    "layout",
-    "print"
-;
+@use "tokens";
+@use "base";
+@use "layout";
+@use "route";
+@use "print";

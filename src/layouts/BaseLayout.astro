@@ -1,8 +1,11 @@
 ---
+import "@fontsource-variable/archivo/wdth.css";
 import "../styles/main.scss";
+import { careerStartYear } from "../data/career";
 
 const siteTitle = "Denis Šaško";
-const siteDescription = "Frontend developer from Zagreb, Croatia";
+const yearsBuilding = new Date().getFullYear() - careerStartYear;
+const siteDescription = `Software Engineer (Frontend) from Zagreb, Croatia. ${yearsBuilding} years of building for the web, and a CV you can print straight from this page.`;
 const siteUrl = Astro.site ?? new URL("https://dsasko.github.io/");
 const versionId = "20241007v2";
 ---
@@ -15,7 +18,7 @@ const versionId = "20241007v2";
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{siteTitle}</title>
     <meta name="description" content={siteDescription} />
-    <meta name="theme-color" content="#4169E1" />
+    <meta name="theme-color" content="#f2f3ee" />
     <link rel="shortcut icon" href={`/img/favicon.ico?v=${versionId}`} />
     <link rel="canonical" href={siteUrl.href} />
 
@@ -57,8 +60,42 @@ const versionId = "20241007v2";
         };
         const currentDate = new Date();
         document.querySelectorAll('[data-js="generated-on"]').forEach(elem => {
-          elem.innerHTML = currentDate.toLocaleDateString("en-US", dateFormattingOptions);
+          elem.textContent = currentDate.toLocaleDateString("en-US", dateFormattingOptions);
         });
+
+        document.querySelectorAll('[data-js="print"]').forEach(button => {
+          button.addEventListener('click', () => window.print());
+        });
+
+        // Highlight the role currently at the top of the viewport, on the route and in the list.
+        let activeId = null;
+        const setActive = (id) => {
+          if (id === activeId) return;
+          activeId = id;
+          document.querySelectorAll('[data-role].is-active').forEach(el => el.classList.remove('is-active'));
+          if (id) document.querySelectorAll('[data-role="' + id + '"], [data-also~="' + id + '"]').forEach(el => el.classList.add('is-active'));
+        };
+
+        const jobs = [...document.querySelectorAll('.job[data-role]')];
+        const jobList = document.querySelector('.jobs');
+        let frame = 0;
+        const update = () => {
+          frame = 0;
+          if (!jobs.length) return;
+          // A role is current once its top crosses this line, until the next one does.
+          const line = Math.min(window.innerHeight * 0.3, 240);
+          let current = null;
+          for (const job of jobs) {
+            if (job.getBoundingClientRect().top <= line) current = job;
+            else break;
+          }
+          if (current && jobList.getBoundingClientRect().bottom < line) current = null;
+          setActive(current ? current.dataset.role : null);
+        };
+        const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
+        window.addEventListener('scroll', schedule, { passive: true });
+        window.addEventListener('resize', schedule, { passive: true });
+        update();
       })();
     </script>
   </body>
