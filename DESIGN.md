@@ -87,6 +87,8 @@ typography:
 rounded:
   focus: "2px"
   button: "3px"
+  portrait-tight: "clamp(10px, 0.6rem + 1vw, 20px)"
+  portrait-open: "clamp(18px, 0.75rem + 3vw, 48px)"
 spacing:
   wrap: "1280px"
   gutter: "clamp(16px, 4vw, 48px)"
@@ -247,7 +249,7 @@ Flat. There are no shadows, no blurred layers and no tinted surfaces. Depth on t
 
 ## Shapes
 
-Square and ruled. Corners are effectively sharp: 3px on buttons and 2px on the focus ring are the only radii. Separation comes from horizontal 1px rules (ink above the chart, hairline above sections and the footer). Round shapes exist only as data marks: route nodes (r 3.5), the parallel-track start node, and the orange "you are here" dot (r 7). The portrait is a square crop in greyscale (contrast 1.06) that turns to color on masthead hover. List items use a short 10px contour dash instead of bullets; stack lists separate items with a hairline `/`.
+Square and ruled. Corners are effectively sharp: 3px on buttons and 2px on the focus ring, with one exception: the portrait is leaf-shaped, tight top-left/bottom-right corners and open top-right/bottom-left ones that grow with the viewport (about 13/22px on phones, 20/48px on desktop, 2.5/5mm in print). Separation comes from horizontal 1px rules (ink above the chart, hairline above sections and the footer). Round shapes exist only as data marks: route nodes (r 3.5), the parallel-track start node, and the orange "you are here" dot (r 7). The portrait is a square crop in greyscale (contrast 1.06) that turns to color on masthead hover. List items use a short 10px contour dash instead of bullets; stack lists separate items with a hairline `/`.
 
 ## Components
 

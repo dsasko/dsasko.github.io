@@ -148,6 +148,11 @@
 	}
 }
 
+.route__band,
+.route__track {
+	cursor: pointer;
+}
+
 .route__band rect {
 	fill: var(--ink);
 	opacity: 0.3;

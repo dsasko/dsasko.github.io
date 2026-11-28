@@ -51,6 +51,11 @@
 		align-self: end;
 	}
 
+	.masthead__photo {
+		--leaf-tight: 2.5mm;
+		--leaf-open: 5mm;
+	}
+
 	.masthead__name {
 		font-size: 30pt;
 	}

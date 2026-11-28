@@ -58,7 +58,7 @@ const formatYears = (start: number, end: number | null) =>
 	<RouteProfile />
 	<p class="route__caption">
 		<b class="num">{yearsOnTheRoad}</b> years, <b class="num">{roles.length}</b> roles.
-		The line climbs with every technology I have shipped in production, counted from the stacks listed under Work experience.
+		The line climbs with every new technology used to ship solutions.
 	</p>
 </section>
 
@@ -103,7 +103,6 @@ const formatYears = (start: number, end: number | null) =>
 				<li class="job" id={`role-${role.id}`} data-role={role.id}>
 					<p class="job__when num">
 						{formatYears(role.start, role.end)}
-						{role.parallel && <span class="job__alongside">alongside</span>}
 					</p>
 					<div class="job__body">
 						<h3 class="job__what">
@@ -122,12 +121,6 @@ const formatYears = (start: number, end: number | null) =>
 								{role.stack.map((tech) => (
 									<span class:list={["tech", { "tech--new": role.added.includes(tech) }]}>{tech}</span>
 								))}
-							</p>
-						)}
-						{role.added.length > 0 && (
-							<p class="job__added screen-only">
-								<span><b class="num job__climb">+{role.added.length} new:</b> {role.added.join(", ")}</span>
-								<span>· career total <b class="num job__climb">{role.total}</b></span>
 							</p>
 						)}
 					</div>
@@ -159,18 +152,15 @@ const formatYears = (start: number, end: number | null) =>
 	</section>
 
 	<section class="section wrap" aria-labelledby="stack">
-		<h2 id="stack" class="section__title">Tech stack</h2>
+		<h2 id="stack" class="section__title">Preferred tools</h2>
 		<dl class="section__body facts">
-			<dt>Languages</dt><dd>TypeScript, JavaScript, HTML, CSS, SVG, RegEx, PHP, Python, Ruby</dd>
-			<dt>Frameworks</dt><dd>Vue, Nuxt, React, Ember, Astro</dd>
-			<dt>Backend &amp; data</dt><dd>Node, Elixir, Kafka, Ruby on Rails, Django</dd>
-			<dt>AI tools</dt><dd>Claude, Cursor</dd>
-			<dt>Asset management</dt><dd>Vite, Webpack, Rollup</dd>
-			<dt>Testing</dt><dd>Playwright, Jest, Cypress, QUnit</dd>
-			<dt>Source control</dt><dd>Git, GitHub (CI), GitLab (CI)</dd>
-			<dt>Virtualization</dt><dd>Docker, Proxmox</dd>
-			<dt>CMS</dt><dd>WordPress, Strapi, Jekyll</dd>
-			<dt>Design tools</dt><dd>Affinity Creative Suite, Adobe Creative Suite, Figma</dd>
+			<dt>Languages</dt><dd>TypeScript, HTML, SCSS, SVG</dd>
+			<dt>Frontend</dt><dd>Vue, React, Astro</dd>
+			<dt>Backend</dt><dd>Node, Bun, PHP</dd>
+			<dt>Tooling</dt><dd>Git, Playwright, Vite</dd>
+			<dt>AI</dt><dd>Claude, Cursor, T3</dd>
+			<dt>Design</dt><dd>Figma, Affinity</dd>
+			<dt>Homelab</dt><dd>Proxmox, Docker</dd>
 		</dl>
 	</section>
 

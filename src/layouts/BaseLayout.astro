@@ -67,6 +67,23 @@ const versionId = "20241007v2";
           button.addEventListener('click', () => window.print());
         });
 
+        // Chart roles scroll to their job without adding a #hash to the URL.
+        const jumpTo = (id) => {
+          const job = document.getElementById('role-' + id);
+          if (job) job.scrollIntoView({ block: 'start' });
+        };
+        document.addEventListener('click', (e) => {
+          const target = e.target.closest && e.target.closest('[data-jump]');
+          if (target) jumpTo(target.dataset.jump);
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key !== 'Enter' && e.key !== ' ') return;
+          const target = e.target.closest && e.target.closest('[data-jump][tabindex="0"]');
+          if (!target) return;
+          e.preventDefault();
+          jumpTo(target.dataset.jump);
+        });
+
         // Highlight the role currently at the top of the viewport, on the route and in the list.
         let activeId = null;
         const setActive = (id) => {

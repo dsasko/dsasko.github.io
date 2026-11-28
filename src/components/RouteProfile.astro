@@ -48,7 +48,7 @@ const allLayouts: Layout[] = [
 		labelSize: 14,
 		smallSize: 11.5,
 		yearStep: 1,
-		trackLabel: "Fenom Ltd. · own studio, running alongside",
+		trackLabel: "Fenom Ltd.",
 	},
 	{
 		key: "compact",
@@ -65,7 +65,7 @@ const allLayouts: Layout[] = [
 		labelSize: 12.5,
 		smallSize: 11,
 		yearStep: 5,
-		trackLabel: "Fenom Ltd. · own studio",
+		trackLabel: "Fenom Ltd.",
 	},
 	{
 		// Shorter profile for the printed CV, so page one keeps room for the summary.
@@ -83,7 +83,7 @@ const allLayouts: Layout[] = [
 		labelSize: 14,
 		smallSize: 12,
 		yearStep: 1,
-		trackLabel: "Fenom Ltd. · own studio, running alongside",
+		trackLabel: "Fenom Ltd.",
 	},
 ];
 
@@ -217,39 +217,38 @@ const linkTab = decorative ? -1 : undefined;
 				</g>
 
 				{g.labels.map(({ role, x: lx, yTarget }) => (
-					<a href={`#role-${role.id}`} class="route__stop" data-role={role.id} tabindex={linkTab} aria-label={decorative ? undefined : `${role.company}, ${describe(role.start, role.end)}`}>
+					<g class="route__stop" data-role={role.id} data-jump={role.id} role={decorative ? undefined : "button"} tabindex={linkTab ?? 0} aria-label={decorative ? undefined : `${role.company}, ${describe(role.start, role.end)}`}>
 						<line class="route__leader" x1={lx} x2={lx} y1={l.labelBottom + 5} y2={r1(yTarget - 3.5)} />
 						<line class="route__draw route__leader-draw" x1={lx} x2={lx} y1={r1(yTarget - 3.5)} y2={l.labelBottom + 5} style={`--len: ${r1(yTarget - 8.5 - l.labelBottom)}`} />
 						<circle class="route__node" cx={lx} cy={yTarget} r="3.5" />
 						<text class="route__label" transform={`translate(${lx + l.labelSize * 0.36} ${l.labelBottom}) rotate(-90)`} font-size={l.labelSize}>{role.short}</text>
 						<rect class="route__hit" x={lx - 10} y="0" width="20" height={l.labelBottom + 8} />
-					</a>
+					</g>
 				))}
 
 				<text class="route__row-title" x={l.padL - 8} y={l.yBands + 6} text-anchor="end" font-size={l.smallSize - 1.5} aria-hidden="true">roles</text>
 				{g.bands.map((b) => (
-					<a href={`#role-${b.role.id}`} class="route__band" data-role={b.role.id} data-also={b.also.join(" ") || undefined} tabindex="-1" aria-hidden="true">
+					<g class="route__band" data-role={b.role.id} data-jump={b.role.id} data-also={b.also.join(" ") || undefined} aria-hidden="true">
 						<rect x={b.x0} y={l.yBands} width={b.w} height="6" data-x0={b.open ? b.x0 : undefined} />
 						<line class="route__draw route__band-draw" x1={b.x0} x2={r1(b.x0 + b.w)} y1={l.yBands + 3} y2={l.yBands + 3} style={`--len: ${b.w}`} data-now-x2={b.open ? "" : undefined} />
-					</a>
+					</g>
 				))}
 
 				{parallel.map((role) => {
 					const x0 = g.x(role.start);
 					return (
-						<a href={`#role-${role.id}`} class="route__track" data-role={role.id} tabindex={linkTab} aria-label={decorative ? undefined : `${role.company}, own studio, ${describe(role.start, role.end)}`}>
+						<g class="route__track" data-role={role.id} data-jump={role.id} role={decorative ? undefined : "button"} tabindex={linkTab ?? 0} aria-label={decorative ? undefined : `${role.company}, own studio, ${describe(role.start, role.end)}`}>
 							<line class="route__track-line" x1={x0} x2={g.nowX} y1={l.yTrack} y2={l.yTrack} data-now-x2 />
 							<line class="route__draw route__track-draw" x1={x0} x2={g.nowX} y1={l.yTrack} y2={l.yTrack} style={`--len: ${r1(g.nowX - x0)}`} data-now-x2 />
 							<circle cx={x0} cy={l.yTrack} r="3.5" />
 							<text x={x0 + 10} y={l.yTrack - 9} font-size={l.smallSize}>{l.trackLabel}</text>
-						</a>
+						</g>
 					);
 				})}
 
 				<g class="route__now" data-now-move style={`transform: translateX(${g.nowX}px)`}>
 					<line x1="0" x2="0" y1={g.lastY} y2={l.yBase} class="route__now-stem" />
 					<circle cx="0" cy={g.lastY} r="7" />
-					<text x="-12" y={g.lastY - 14} text-anchor="end" font-size={l.smallSize}>you are here</text>
 				</g>
 			</svg>
 		);
