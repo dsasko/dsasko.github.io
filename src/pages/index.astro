@@ -161,9 +161,7 @@ const formatYears = (start: number, end: number | null) =>
                 <p class="job__stack">
                   <span class="visually-hidden">Stack: </span>
                   {role.stack.map((tech) => (
-                    <span class:list={['tech', { 'tech--new': role.added.includes(tech) }]}>
-                      {tech}
-                    </span>
+                    <span class="tech">{tech}</span>
                   ))}
                 </p>
               )}
