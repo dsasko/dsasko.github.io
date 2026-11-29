@@ -1,0 +1,347 @@
+@media not print {
+  .print-only {
+    display: none !important;
+  }
+}
+
+@page {
+  margin: 13mm 14mm 14mm;
+}
+
+@media print {
+  .screen-only {
+    display: none !important;
+  }
+
+  html {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    scroll-behavior: auto;
+  }
+
+  body {
+    background: #fff;
+    font-size: 9.2pt;
+    line-height: 1.36;
+  }
+
+  .wrap {
+    max-width: none;
+    padding-inline: 0;
+  }
+
+  a {
+    color: var(--route-deep);
+    text-decoration-color: color-mix(in srgb, var(--route) 35%, transparent);
+  }
+
+  /* Header: photo, identity, contact column */
+  .masthead {
+    grid-template-columns: 25mm minmax(0, 1fr) auto;
+    grid-template-areas:
+      'photo name contact'
+      'photo id contact';
+    gap: 0 6mm;
+    align-items: end;
+    padding: 0 0 4mm;
+  }
+
+  .masthead__contact {
+    grid-area: contact;
+    align-self: end;
+  }
+
+  .masthead__photo {
+    --leaf-tight: 2.5mm;
+    --leaf-open: 5mm;
+  }
+
+  .masthead__name {
+    font-size: 30pt;
+  }
+
+  .masthead__role {
+    margin-top: 2mm;
+    font-size: 11.5pt;
+    color: var(--ink);
+  }
+
+  /* Location on its own, quieter line under the job title. */
+  .masthead__from {
+    display: block;
+    margin-top: 0.4mm;
+    font-size: 9pt;
+    color: var(--muted);
+  }
+
+  .masthead__contact {
+    display: grid;
+    grid-template-columns: auto auto;
+    gap: 0.2mm 4mm;
+    font-size: 8.4pt;
+
+    dt {
+      color: var(--muted);
+    }
+
+    dd {
+      font-weight: 600;
+    }
+  }
+
+  /* Route strip */
+  .route {
+    padding-bottom: 1mm;
+  }
+
+  .route__chart {
+    padding-top: 1mm;
+  }
+
+  .route__svg--print {
+    display: block;
+  }
+
+  .route__svg--wide,
+  .route__svg--compact {
+    display: none;
+  }
+
+  .route__line {
+    animation: none;
+  }
+
+  .route__draw {
+    display: none;
+  }
+
+  .route__caption {
+    margin-top: 1mm;
+    max-width: none;
+    font-size: 7.8pt;
+  }
+
+  /* Short sections never split: a page ends between sections, never under a lone title. */
+  .section:not(.section--work) {
+    break-inside: avoid;
+  }
+
+  /*
+   * Sections: fixed 33mm title column + content column. Built from plain block flow (a floated
+   * title, an indented body) rather than grid, because Firefox can't split a grid row across
+   * pages and would push a whole long section, like Work experience, onto the next page.
+   */
+  .section {
+    display: flow-root;
+    padding-top: 3.2mm;
+
+    > .section__title,
+    > .section__body {
+      border-top: 0.6pt solid var(--hairline);
+      padding-top: 2.4mm;
+    }
+
+    > .section__title {
+      position: static;
+      float: left;
+      width: 33mm;
+    }
+
+    > .section__body {
+      margin-left: 38mm;
+    }
+  }
+
+  .section__title {
+    font-size: 13.5pt;
+    break-after: avoid;
+  }
+
+  /* On paper every section's text runs the full content column. */
+  .prose {
+    > * {
+      max-width: none;
+    }
+
+    > * + * {
+      margin-top: 0.55em;
+    }
+  }
+
+  .dash-list li {
+    padding-left: 4mm;
+
+    &::before {
+      top: 0.7em;
+      width: 2mm;
+      height: 0.75pt;
+      background: var(--muted);
+    }
+
+    & + li {
+      margin-top: 0.4mm;
+    }
+  }
+
+  /*
+   * Work: a plain block stack on paper: a grid container mis-places the continued part of a job that
+   * splits across pages (it overlapped the next job's heading).
+   */
+  .jobs {
+    display: block;
+
+    > .job + .job {
+      margin-top: 2.6mm;
+    }
+  }
+
+  /* Block layout, not grid, so a long job can split between its bullet points in Firefox too. */
+  .job {
+    display: flow-root;
+    break-inside: auto;
+  }
+
+  /* Short jobs (no bullet list) stay whole; long ones keep their stack line with the last bullet. */
+  .job:not(:has(.job__resp)) {
+    break-inside: avoid;
+  }
+
+  .job__stack {
+    break-before: avoid;
+  }
+
+  /*
+   * In print the dates live inside each job's heading block (a print-only copy), so they always
+   * move to a new page together with the heading. A float beside the job stays behind in Firefox.
+   */
+  .job > .job__when {
+    display: none;
+  }
+
+  .job__body {
+    margin-left: 26mm;
+  }
+
+  .job__head {
+    position: relative;
+  }
+
+  .job__when--print {
+    position: absolute;
+    top: 0;
+    left: -26mm;
+    width: 22mm;
+  }
+
+  /*
+   * A job's heading block never ends a page. Firefox ignores break-after: avoid, so the block is
+   * made unbreakable and padded by ~2 lines that overlap the content below: when that much room
+   * isn't left under it, the whole heading moves to the next page, in every browser.
+   */
+  .job__head {
+    break-inside: avoid;
+    padding-bottom: 10mm;
+    margin-bottom: -10mm;
+  }
+
+  .job li {
+    break-inside: avoid;
+  }
+
+  .job__alongside {
+    font-size: 7.6pt;
+  }
+
+  .job__when {
+    padding-top: 0.6mm;
+    font-size: 8.4pt;
+    color: var(--ink-soft);
+  }
+
+  .job__what {
+    font-size: 11pt;
+  }
+
+  .job__where {
+    font-size: 8.6pt;
+  }
+
+  .job__desc,
+  .job__resp {
+    max-width: none;
+    margin-top: 1mm;
+  }
+
+  .job__resp {
+    font-size: 8.8pt;
+  }
+
+  .job__stack {
+    margin-top: 1.2mm;
+    font-size: 8.6pt;
+  }
+
+  /* Projects keep their URLs visible on paper */
+  .projects {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3mm 6mm;
+    break-inside: avoid;
+
+    p {
+      margin-top: 0.6mm;
+    }
+  }
+
+  .project__link {
+    font-size: 11pt;
+    text-decoration: none;
+  }
+
+  a.--url::after {
+    content: ' ' attr(href);
+    margin-left: 1.5mm;
+    font-size: 7.8pt;
+    font-weight: 400;
+    font-stretch: 100%;
+    color: var(--muted);
+  }
+
+  .facts {
+    grid-template-columns: 34mm minmax(0, 1fr);
+    gap: 0.8mm 4mm;
+    break-inside: avoid;
+
+    dd + dt {
+      margin-top: 0;
+    }
+  }
+
+  .entries {
+    gap: 1.8mm;
+    max-width: none;
+    break-inside: avoid;
+
+    p {
+      margin-top: 0.3mm;
+    }
+  }
+
+  .languages {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0 5mm;
+    break-inside: avoid;
+
+    dt {
+      font-size: 10.5pt;
+    }
+  }
+
+  .footer {
+    margin-top: 3mm;
+    padding: 2.4mm 0 0;
+    font-size: 7.8pt;
+    text-align: right;
+    border-top-width: 0.6pt;
+    break-inside: avoid;
+  }
+}

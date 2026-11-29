@@ -1,0 +1,24 @@
+// Route Profile: map-paper ground, ink, contour hairlines.
+// Ultramarine belongs to the route and to everything you can press or follow.
+:root {
+  --ground: #f2f3ee;
+  --ground-deep: #e7e9e1;
+  --ink: #111418;
+  --ink-soft: #3a4039;
+  --muted: #535a52;
+  --hairline: #c9ccc4;
+  --contour: #9da396;
+  --route: #2a3bff;
+  --route-deep: #1a27c9;
+  --marker: #acd8fc;
+
+  --font: 'Archivo Variable', 'Archivo', system-ui, sans-serif;
+  --wrap: 1280px;
+  --gutter: clamp(16px, 4vw, 48px);
+  --section-pad: clamp(48px, 7vw, 104px);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  color-scheme: light;
+  accent-color: var(--route);
+  scrollbar-color: var(--contour) var(--ground);
+}

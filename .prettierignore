@@ -1,0 +1,10 @@
+dist/
+.astro/
+node_modules/
+package-lock.json
+public/
+
+# Impeccable's design records are parsed by its tooling; leave their layout alone.
+DESIGN.md
+PRODUCT.md
+.impeccable/

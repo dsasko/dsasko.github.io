@@ -1,0 +1,42 @@
+---
+import '@fontsource-variable/archivo/wdth.css';
+import '../styles/main.scss';
+import { careerStartYear } from '../data/career';
+
+const siteTitle = 'Denis Šaško';
+const yearsBuilding = new Date().getFullYear() - careerStartYear;
+const siteDescription = `Software Engineer (Frontend) from Zagreb, Croatia. ${yearsBuilding} years of building for the web, and a CV you can print straight from this page.`;
+const siteUrl = Astro.site ?? new URL('https://dsasko.github.io/');
+const versionId = '20241007v2';
+---
+
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{siteTitle}</title>
+    <meta name="description" content={siteDescription} />
+    <meta name="theme-color" content="#f2f3ee" />
+    <link rel="shortcut icon" href={`/img/favicon.ico?v=${versionId}`} />
+    <link rel="canonical" href={siteUrl.href} />
+
+    {import.meta.env.PROD && (
+      <script
+        is:inline
+        src="https://rybbit.nnx.duckdns.org/api/script.js"
+        data-site-id="5cf8e0487feb"
+        defer
+      ></script>
+    )}
+  </head>
+  <body>
+    <slot />
+    <script>
+      import '../scripts/generated-on';
+      import '../scripts/print-buttons';
+      import '../scripts/role-highlight';
+    </script>
+  </body>
+</html>
