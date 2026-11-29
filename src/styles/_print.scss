@@ -121,21 +121,34 @@
     font-size: 7.8pt;
   }
 
-  /* Sections: title column + content column */
+  /* Short sections never split: a page ends between sections, never under a lone title. */
+  .section:not(.section--work) {
+    break-inside: avoid;
+  }
+
+  /*
+   * Sections: fixed 33mm title column + content column. Built from plain block flow (a floated
+   * title, an indented body) rather than grid, because Firefox can't split a grid row across
+   * pages and would push a whole long section, like Work experience, onto the next page.
+   */
   .section {
-    grid-template-columns: 33mm minmax(0, 1fr);
-    gap: 0 5mm;
+    display: flow-root;
     padding-top: 3.2mm;
 
     > .section__title,
     > .section__body {
-      grid-column: auto;
       border-top: 0.6pt solid var(--hairline);
       padding-top: 2.4mm;
     }
 
     > .section__title {
       position: static;
+      float: left;
+      width: 33mm;
+    }
+
+    > .section__body {
+      margin-left: 38mm;
     }
   }
 
@@ -144,8 +157,11 @@
     break-after: avoid;
   }
 
+  /* On paper every section's text runs the full content column. */
   .prose {
-    max-width: none;
+    > * {
+      max-width: none;
+    }
 
     > * + * {
       margin-top: 0.55em;
@@ -167,22 +183,65 @@
     }
   }
 
-  /* Work */
+  /*
+   * Work: a plain block stack on paper: a grid container mis-places the continued part of a job that
+   * splits across pages (it overlapped the next job's heading).
+   */
   .jobs {
-    gap: 2.6mm;
+    display: block;
+
+    > .job + .job {
+      margin-top: 2.6mm;
+    }
   }
 
-  /* A long role may continue on the next page; its heading block never strands alone. */
+  /* Block layout, not grid, so a long job can split between its bullet points in Firefox too. */
   .job {
-    grid-template-columns: 22mm minmax(0, 1fr);
-    gap: 0 4mm;
+    display: flow-root;
     break-inside: auto;
   }
 
-  .job__what,
-  .job__where,
-  .job__desc {
-    break-after: avoid;
+  /* Short jobs (no bullet list) stay whole; long ones keep their stack line with the last bullet. */
+  .job:not(:has(.job__resp)) {
+    break-inside: avoid;
+  }
+
+  .job__stack {
+    break-before: avoid;
+  }
+
+  /*
+   * In print the dates live inside each job's heading block (a print-only copy), so they always
+   * move to a new page together with the heading. A float beside the job stays behind in Firefox.
+   */
+  .job > .job__when {
+    display: none;
+  }
+
+  .job__body {
+    margin-left: 26mm;
+  }
+
+  .job__head {
+    position: relative;
+  }
+
+  .job__when--print {
+    position: absolute;
+    top: 0;
+    left: -26mm;
+    width: 22mm;
+  }
+
+  /*
+   * A job's heading block never ends a page. Firefox ignores break-after: avoid, so the block is
+   * made unbreakable and padded by ~2 lines that overlap the content below: when that much room
+   * isn't left under it, the whole heading moves to the next page, in every browser.
+   */
+  .job__head {
+    break-inside: avoid;
+    padding-bottom: 10mm;
+    margin-bottom: -10mm;
   }
 
   .job li {

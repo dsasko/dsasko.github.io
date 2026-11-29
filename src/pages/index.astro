@@ -140,11 +140,16 @@ const formatYears = (start: number, end: number | null) =>
           <li class="job" id={`role-${role.id}`} data-role={role.id}>
             <p class="job__when num">{formatYears(role.start, role.end)}</p>
             <div class="job__body">
-              <h3 class="job__what">
-                {role.title} <span class="job__at">@ {role.company}</span>
-              </h3>
-              <p class="job__where">{role.place}</p>
-              <p class="job__desc">{role.desc}</p>
+              <div class="job__head">
+                <p class="job__when job__when--print num print-only" aria-hidden="true">
+                  {formatYears(role.start, role.end)}
+                </p>
+                <h3 class="job__what">
+                  {role.title} <span class="job__at">@ {role.company}</span>
+                </h3>
+                <p class="job__where">{role.place}</p>
+                <p class="job__desc">{role.desc}</p>
+              </div>
               {role.responsibilities.length > 0 && (
                 <ul class="dash-list job__resp" aria-label="Responsibilities">
                   {role.responsibilities.map((item) => (
