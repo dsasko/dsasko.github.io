@@ -22,14 +22,16 @@ const versionId = '20241007v2';
     <link rel="shortcut icon" href={`/img/favicon.ico?v=${versionId}`} />
     <link rel="canonical" href={siteUrl.href} />
 
-    {import.meta.env.PROD && (
-      <script
-        is:inline
-        src="https://rybbit.nnx.duckdns.org/api/script.js"
-        data-site-id="5cf8e0487feb"
-        defer
-      ></script>
-    )}
+    {/* Analytics only on the live site: production builds also run locally (astro preview). */}
+    {import.meta.env.PROD && <script is:inline define:vars={{ liveHost: siteUrl.hostname }}>
+      if (location.hostname === liveHost) {
+        const tracker = document.createElement('script');
+        tracker.src = 'https://rybbit.nnx.duckdns.org/api/script.js';
+        tracker.dataset.siteId = '5cf8e0487feb';
+        tracker.defer = true;
+        document.head.appendChild(tracker);
+      }
+    </script>}
   </head>
   <body>
     <slot />
