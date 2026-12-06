@@ -17,7 +17,7 @@ export const roles: Role[] = [
   {
     id: 'fenom',
     title: 'CEO, Software Engineer',
-    company: 'Fenom Ltd.',
+    company: 'Fenom',
     place: 'Zagreb, Croatia',
     start: 2017,
     end: null,
@@ -66,7 +66,7 @@ export const roles: Role[] = [
   {
     id: 'silversurfer7',
     title: 'Senior Frontend Developer',
-    company: 'Silversurfer7 GmbH',
+    company: 'Silversurfer7',
     place: 'Cologne, Germany (remote)',
     start: 2017,
     end: 2022,
@@ -86,7 +86,7 @@ export const roles: Role[] = [
   {
     id: 'no42',
     title: 'Senior Frontend Developer',
-    company: 'No42 Ltd.',
+    company: 'No42',
     place: 'Zagreb, Croatia',
     start: 2016,
     end: 2017,
@@ -102,7 +102,7 @@ export const roles: Role[] = [
   {
     id: 'nivas',
     title: 'Frontend Developer',
-    company: 'Nivas Ltd.',
+    company: 'Nivas',
     place: 'Zagreb, Croatia',
     start: 2013,
     end: 2016,
