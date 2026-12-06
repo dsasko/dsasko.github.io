@@ -194,23 +194,6 @@ $lg: 1024px;
   }
 }
 
-/* ---------- Route caption ---------- */
-
-.route {
-  padding-bottom: clamp(8px, 2vw, 24px);
-}
-
-.route__caption {
-  text-align: center;
-  margin-top: 16px;
-  font-size: 0.9375rem;
-  color: var(--muted);
-
-  b {
-    color: var(--ink);
-  }
-}
-
 /* ---------- Sections ---------- */
 
 .section {
@@ -400,7 +383,7 @@ $lg: 1024px;
   }
 }
 
-/* The route travels with the work list on wide screens. */
+/* Work rail: a timeline of stops that travels with the list on wide screens. */
 .work-rail {
   h2 {
     font: inherit;
@@ -408,46 +391,136 @@ $lg: 1024px;
   }
 }
 
-.work-rail__map {
+.timeline {
+  --rail: 15px;
+  --row: 32px;
   display: none;
+  max-width: 340px;
+  margin-top: 36px;
+  font-size: 0.9375rem;
+  font-weight: 400;
+  font-stretch: 100%;
+  letter-spacing: 0;
+  line-height: 1.3;
 
   @media (min-width: $lg) {
     display: block;
-    max-width: 400px;
-    margin-top: 32px;
   }
 
-  .route__chart {
-    border-top: 0;
-    padding-top: 0;
+  a {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    color: var(--ink);
+    text-decoration: none;
   }
 
-  .route__svg--compact {
-    display: block;
+  a:hover .timeline__co {
+    color: var(--route-deep);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
+  }
+}
+
+.timeline__co {
+  flex: 1;
+  min-width: 0;
+  font-weight: 650;
+  transition: color 200ms var(--ease-out);
+}
+
+/* Each stop is a dot on one quiet line; stops are evenly spaced, in the same order as the list. */
+.timeline__line {
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: calc(var(--rail) / 2 - 0.5px);
+    top: calc(var(--row) / 2);
+    bottom: calc(var(--row) / 2);
+    width: 1px;
+    background: var(--contour);
+  }
+}
+
+.timeline__stop a {
+  position: relative;
+  min-height: var(--row);
+}
+
+.timeline__mark {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: var(--rail);
+
+  /* The dot: 9px, ink, with a 3px ground halo (outline) so it punches out of the line. */
+  &::before {
+    content: '';
+    width: 9px;
+    height: 9px;
+    border: 2px solid var(--ink);
+    border-radius: 50%;
+    background-color: var(--ink);
+    outline: 3px solid var(--ground);
+    transition:
+      background-color 200ms var(--ease-out),
+      border-color 200ms var(--ease-out);
   }
 
-  .route__line {
-    animation: none;
+  /* The focus ring, drawn on every stop but only shown on the role being read. */
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 17px;
+    height: 17px;
+    margin: -8.5px 0 0 -8.5px;
+    border: 1px solid var(--route);
+    border-radius: 50%;
+    opacity: 0;
+    transition: opacity 200ms var(--ease-out);
+  }
+}
+
+/* Ongoing roles are open rings. */
+.is-now .timeline__mark::before {
+  background-color: var(--ground);
+}
+
+/* The role being read: the dot fills ultramarine and the ring opens around it. */
+.timeline__stop.is-active {
+  .timeline__mark::before {
+    border-color: var(--route);
+    background-color: var(--route);
   }
 
-  /* The rail keeps only what carries the linked highlight, at a readable size. */
-  .route__contour text,
-  .route__axis-title,
-  .route__row-title,
-  .route__now text {
-    display: none;
+  .timeline__mark::after {
+    opacity: 1;
   }
 
-  .route__track text {
-    font-size: 13px;
+  .timeline__co {
+    color: var(--route);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .timeline__mark::after {
+    transform: scale(0.4);
+    transition:
+      opacity 160ms var(--ease-out),
+      transform 160ms var(--ease-out);
   }
 
-  .route__years text {
-    font-size: 13px;
-  }
-
-  .route__label {
-    font-size: 14px;
+  .timeline__stop.is-active .timeline__mark::after {
+    transform: scale(1);
+    transition:
+      opacity 240ms var(--ease-out) 60ms,
+      transform 520ms var(--ease-out) 60ms;
   }
 }
 

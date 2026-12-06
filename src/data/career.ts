@@ -2,8 +2,6 @@ export interface Role {
   id: string;
   title: string;
   company: string;
-  /** Short label used on the route profile. */
-  short: string;
   place: string;
   start: number;
   /** Last year in the role, or null while ongoing. */
@@ -11,23 +9,15 @@ export interface Role {
   desc: string;
   responsibilities: string[];
   stack: string[];
-  /** Own studio running alongside employment; drawn as a parallel track and left out of the stack count. */
+  /** Own studio running alongside employment; listed first. */
   parallel?: boolean;
 }
 
-export interface RoleWithAdded extends Role {
-  /** Technologies this role added to the cumulative stack. */
-  added: string[];
-  /** Cumulative count of distinct technologies after this role started. */
-  total: number;
-}
-
-const source: Role[] = [
+export const roles: Role[] = [
   {
     id: 'fenom',
     title: 'CEO, Software Engineer',
     company: 'Fenom Ltd.',
-    short: 'Fenom',
     place: 'Zagreb, Croatia',
     start: 2017,
     end: null,
@@ -40,7 +30,6 @@ const source: Role[] = [
     id: 'super',
     title: 'Software Engineer',
     company: 'Super Technologies',
-    short: 'Super Tech.',
     place: 'Zagreb, Croatia',
     start: 2025,
     end: null,
@@ -58,7 +47,6 @@ const source: Role[] = [
     id: 'productive',
     title: 'Frontend Tech Lead',
     company: 'Productive.io',
-    short: 'Productive',
     place: 'Zagreb, Croatia',
     start: 2022,
     end: 2024,
@@ -79,7 +67,6 @@ const source: Role[] = [
     id: 'silversurfer7',
     title: 'Senior Frontend Developer',
     company: 'Silversurfer7 GmbH',
-    short: 'Silversurfer7',
     place: 'Cologne, Germany (remote)',
     start: 2017,
     end: 2022,
@@ -100,7 +87,6 @@ const source: Role[] = [
     id: 'no42',
     title: 'Senior Frontend Developer',
     company: 'No42 Ltd.',
-    short: 'No42',
     place: 'Zagreb, Croatia',
     start: 2016,
     end: 2017,
@@ -117,7 +103,6 @@ const source: Role[] = [
     id: 'nivas',
     title: 'Frontend Developer',
     company: 'Nivas Ltd.',
-    short: 'Nivas',
     place: 'Zagreb, Croatia',
     start: 2013,
     end: 2016,
@@ -129,7 +114,6 @@ const source: Role[] = [
     id: 'krikstudio',
     title: 'Web developer',
     company: 'Krikstudio',
-    short: 'Krikstudio',
     place: 'Zagreb, Croatia',
     start: 2012,
     end: 2012,
@@ -141,7 +125,6 @@ const source: Role[] = [
     id: 'unicolor',
     title: 'Web developer',
     company: 'Unicolor',
-    short: 'Unicolor',
     place: 'Zagreb, Croatia',
     start: 2010,
     end: 2011,
@@ -151,27 +134,4 @@ const source: Role[] = [
   },
 ];
 
-/**
- * Walk the roles in the order they started and record which technologies each
- * one introduced. This is the only data behind the route profile's height.
- */
-function withAddedStack(list: Role[]): RoleWithAdded[] {
-  const chronological = [...list].sort(
-    (a, b) => a.start - b.start || Number(!!a.parallel) - Number(!!b.parallel),
-  );
-  const seen = new Set<string>();
-  const byId = new Map<string, RoleWithAdded>();
-
-  for (const role of chronological) {
-    // Parallel roles (Fenom) don't contribute to the count.
-    const added = role.parallel ? [] : role.stack.filter((tech) => !seen.has(tech));
-    added.forEach((tech) => seen.add(tech));
-    byId.set(role.id, { ...role, added, total: seen.size });
-  }
-
-  return list.map((role) => byId.get(role.id)!);
-}
-
-export const roles = withAddedStack(source);
 export const careerStartYear = Math.min(...roles.map((role) => role.start));
-export const totalTechnologies = Math.max(...roles.map((role) => role.total));

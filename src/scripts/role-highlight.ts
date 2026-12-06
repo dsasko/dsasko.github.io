@@ -1,7 +1,7 @@
 /**
- * Links the route chart and the work list:
- * - clicking (or pressing Enter/Space on) a role in the chart scrolls to that job, without a #hash;
- * - the job currently at the top of the viewport is highlighted in the list and on both charts.
+ * Links the work-rail timeline and the work list:
+ * - clicking a stop on the timeline scrolls to that job, without adding a #hash to the URL;
+ * - the job currently at the top of the viewport is highlighted in the list and on the timeline.
  */
 
 const jobs = [...document.querySelectorAll<HTMLElement>('.job[data-role]')];
@@ -10,27 +10,13 @@ const jobList = document.querySelector<HTMLElement>('.jobs');
 let activeId: string | null = null;
 let frame = 0;
 
-function jumpTo(id: string | undefined) {
-  if (!id) return;
-  document.getElementById(`role-${id}`)?.scrollIntoView({ block: 'start' });
-}
-
-function jumpTarget(event: Event, selector: string) {
-  return event.target instanceof Element
-    ? event.target.closest<HTMLElement | SVGElement>(selector)
-    : null;
-}
-
 document.addEventListener('click', (event) => {
-  jumpTo(jumpTarget(event, '[data-jump]')?.dataset.jump);
-});
-
-document.addEventListener('keydown', (event) => {
-  if (event.key !== 'Enter' && event.key !== ' ') return;
-  const target = jumpTarget(event, '[data-jump][tabindex="0"]');
-  if (!target) return;
+  const link =
+    event.target instanceof Element ? event.target.closest<HTMLElement>('[data-jump]') : null;
+  const job = link && document.getElementById(`role-${link.dataset.jump}`);
+  if (!job) return;
   event.preventDefault();
-  jumpTo(target.dataset.jump);
+  job.scrollIntoView({ block: 'start' });
 });
 
 function setActive(id: string | null) {
@@ -40,9 +26,7 @@ function setActive(id: string | null) {
     .querySelectorAll('[data-role].is-active')
     .forEach((el) => el.classList.remove('is-active'));
   if (id) {
-    document
-      .querySelectorAll(`[data-role="${id}"], [data-also~="${id}"]`)
-      .forEach((el) => el.classList.add('is-active'));
+    document.querySelectorAll(`[data-role="${id}"]`).forEach((el) => el.classList.add('is-active'));
   }
 }
 

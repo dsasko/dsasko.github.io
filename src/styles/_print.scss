@@ -89,38 +89,6 @@
     }
   }
 
-  /* Route strip */
-  .route {
-    padding-bottom: 1mm;
-  }
-
-  .route__chart {
-    padding-top: 1mm;
-  }
-
-  .route__svg--print {
-    display: block;
-  }
-
-  .route__svg--wide,
-  .route__svg--compact {
-    display: none;
-  }
-
-  .route__line {
-    animation: none;
-  }
-
-  .route__draw {
-    display: none;
-  }
-
-  .route__caption {
-    margin-top: 1mm;
-    max-width: none;
-    font-size: 7.8pt;
-  }
-
   /* Short sections never split: a page ends between sections, never under a lone title. */
   .section:not(.section--work) {
     break-inside: avoid;

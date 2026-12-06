@@ -1,10 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import RouteProfile from '../components/RouteProfile.astro';
-import { roles, careerStartYear } from '../data/career';
+import { roles } from '../data/career';
 
 const currentYear = new Date().getFullYear();
-const yearsOnTheRoad = currentYear - careerStartYear;
 
 // Own studio (Fenom) first, then ongoing roles, then the rest newest-first.
 const workList = [...roles].sort((a, b) => {
@@ -75,17 +73,6 @@ const formatYears = (start: number, end: number | null) =>
     </dl>
   </header>
 
-  <section class="route wrap" aria-labelledby="route-title">
-    <h2 id="route-title" class="visually-hidden">
-      Career route, 2010 to today
-    </h2>
-    <RouteProfile />
-    <p class="route__caption">
-      <b class="num">{yearsOnTheRoad}</b> years, <b class="num">{roles.length}</b> roles. The line
-      climbs with every new technology used to ship solutions.
-    </p>
-  </section>
-
   <main>
     <section class="section wrap" aria-labelledby="about">
       <h2 id="about" class="section__title">
@@ -131,9 +118,21 @@ const formatYears = (start: number, end: number | null) =>
     <section class="section section--work wrap" aria-labelledby="work">
       <div class="section__title work-rail">
         <h2 id="work">Work experience</h2>
-        <div class="work-rail__map screen-only">
-          <RouteProfile only={['compact']} decorative />
-        </div>
+        <nav class="timeline screen-only" aria-label="Jump to a role">
+          <ol class="timeline__line">
+            {workList.map((role) => (
+              <li
+                class:list={['timeline__stop', { 'is-now': role.end === null }]}
+                data-role={role.id}
+              >
+                <a href={`#role-${role.id}`} data-jump={role.id}>
+                  <span class="timeline__mark" aria-hidden="true"></span>
+                  <span class="timeline__co">{role.company}</span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </nav>
       </div>
       <ol class="section__body jobs">
         {workList.map((role) => (
