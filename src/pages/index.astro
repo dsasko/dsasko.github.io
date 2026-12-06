@@ -107,10 +107,13 @@ const formatYears = (start: number, end: number | null) =>
     <section class="section wrap" aria-labelledby="about">
       <h2 id="about" class="section__title">
         A{' '}
-        <span title="bit">
-          byte
-          <span class="bit">
-            /<sup>8</sup>
+        <span class="bit-flip" data-bit-flip>
+          <span class="visually-hidden">bit</span>
+          <span class="bit-flip__text" aria-hidden="true">
+            byte
+            <span class="bit">
+              /<sup>8</sup>
+            </span>
           </span>
         </span>{' '}
         about me
