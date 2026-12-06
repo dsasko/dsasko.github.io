@@ -1,8 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { roles } from '../data/career';
+import { roles, careerStartYear } from '../data/career';
 
 const currentYear = new Date().getFullYear();
+const yearsBuilding = currentYear - careerStartYear;
 
 // Own studio (Fenom) first, then ongoing roles, then the rest newest-first.
 const workList = [...roles].sort((a, b) => {
@@ -18,28 +19,32 @@ const formatYears = (start: number, end: number | null) =>
 ---
 
 <BaseLayout>
-  <header class="masthead wrap">
-    <div class="masthead__photo">
-      <img src="/img/shifter.jpg" alt="Portrait of Denis Šaško" width="701" height="709" />
+  <header class="intro wrap">
+    <svg class="intro__mark screen-only" aria-hidden="true" focusable="false" viewBox="0 0 488 895">
+      <path
+        pathLength="1"
+        d="M249.9 895Q197.9 895 152.8 885.4Q107.6 875.8 73.3 851.7Q39 827.6 19.5 785Q0 742.4 0 676.2Q0 673.6 0 667.5Q0.1 661.4 0.9 657.5H173.7Q173.4 662.1 173.4 667Q173.4 671.9 173.4 676.3Q173.4 705.5 181.9 721.2Q190.4 736.9 205.7 742.8Q221 748.7 241.2 748.7Q252.1 748.7 261.4 746.8Q270.7 744.9 278.5 740.6Q286.3 736.3 291.9 729.6Q297.5 722.9 300.3 713.5Q303.1 704 303.1 692.2Q303.1 671.5 290.7 657.8Q278.3 644.2 257.5 634.1Q236.6 624 210.5 614.9Q184.4 605.8 156.3 595.1Q128.2 584.4 102 569.1Q75.9 553.8 55.1 530.9Q34.2 508.1 21.8 475.3Q9.4 442.5 9.4 396.7Q9.4 338.4 28.4 297.7Q47.5 256.9 80.9 231.7Q114.3 206.4 156.7 194.5Q199 182.7 245.7 182.7Q293 182.7 334.1 193.4Q375.3 204.2 406.4 227.3Q437.5 250.5 455.2 288.2Q472.9 325.9 473.1 379.8V402.4H302.3V392.1Q302.3 372.5 297.3 358.2Q292.3 344 280.8 336Q269.3 328.1 248.5 328.1Q230.1 328.1 217.6 333.9Q205.1 339.7 199.3 350.4Q193.5 361.1 193.5 376Q193.5 397.7 205.9 412.6Q218.3 427.5 239.4 437.8Q260.6 448.2 286.7 457.2Q312.8 466.3 340.6 476.7Q368.5 487.1 394.6 501.8Q420.7 516.5 441.9 538.6Q463 560.7 475.4 592.4Q487.8 624 487.8 668.6Q487.8 746.2 458.2 796.3Q428.5 846.5 375.3 870.8Q322.1 895 249.9 895ZM81.3 0H192.1L269.4 95.2L225.7 95.3L302.7 0H412.9L312.7 132.9H181.5Z"
+      />
+    </svg>
+
+    <div class="intro__who">
+      <div class="intro__photo">
+        <img src="/img/shifter.jpg" alt="Portrait of Denis Šaško" width="701" height="709" />
+      </div>
+      <h1 class="intro__hello">
+        <span class="screen-only">
+          Hi,
+          <br /> I'm{' '}
+        </span>
+        Denis Šaško<span class="screen-only">.</span>
+      </h1>
     </div>
 
-    <h1 class="masthead__name">Denis Šaško</h1>
+    <p class="intro__role print-only">
+      Software Engineer (Frontend) <span class="intro__from">from Zagreb, Croatia</span>
+    </p>
 
-    <div class="masthead__id">
-      <p class="masthead__role">
-        Software Engineer (Frontend) <span class="masthead__from">from Zagreb, Croatia</span>
-      </p>
-      <p class="masthead__links screen-only">
-        <a href="https://github.com/dsasko" target="_blank" rel="noopener">
-          GitHub
-        </a>
-        <a href="https://linkedin.com/in/dsasko" target="_blank" rel="noopener">
-          LinkedIn
-        </a>
-      </p>
-    </div>
-
-    <div class="masthead__actions screen-only">
+    <div class="intro__actions screen-only">
       <a class="btn btn--primary" href="mailto:denis.sasko@gmail.com">
         Email me
       </a>
@@ -57,7 +62,32 @@ const formatYears = (start: number, end: number | null) =>
       </button>
     </div>
 
-    <dl class="masthead__contact print-only">
+    <p class="intro__title">
+      <span>T-shaped software engineer,</span> <span>frontend focused</span>
+    </p>
+
+    <div class="intro__bio">
+      <p>Software engineer with {yearsBuilding} years of professional experience.</p>
+      <p>Curious by nature, tech agnostic by nurture.</p>
+    </div>
+
+    <ul class="intro__reach screen-only">
+      <li>Zagreb, Croatia</li>
+      <li>
+        <a href="mailto:denis.sasko@gmail.com">denis.sasko@gmail.com</a>
+      </li>
+      <li>
+        <a href="https://github.com/dsasko" target="_blank" rel="noopener">
+          GitHub
+        </a>
+        <span class="screen-only"> | </span>
+        <a href="https://linkedin.com/in/dsasko" target="_blank" rel="noopener">
+          LinkedIn
+        </a>
+      </li>
+    </ul>
+
+    <dl class="intro__contact print-only">
       <dt>E-mail</dt>
       <dd>denis.sasko@gmail.com</dd>
       <dt>Phone</dt>

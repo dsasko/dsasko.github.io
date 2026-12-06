@@ -9,120 +9,113 @@ $lg: 1024px;
   padding-inline: var(--gutter);
 }
 
-/* ---------- Masthead ---------- */
+/* ---------- Intro ---------- */
 
-.masthead {
+/*
+ * The first screen: a greeting, one big line, then the facts in plain ink, over a faint Š.
+ * From 1024px it fills the viewport on a 12-column grid that lines up with the sections below.
+ */
+.intro {
+  position: relative;
+  isolation: isolate;
   display: grid;
-  grid-template-columns: clamp(88px, 24vw, 132px) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   grid-template-areas:
-    'name name'
-    'photo id'
-    'actions actions';
-  gap: 16px clamp(16px, 3vw, 36px);
-  align-items: end;
-  padding-top: clamp(28px, 6vw, 72px);
-  padding-bottom: clamp(20px, 3vw, 36px);
-
-  /* Very narrow phones: the links get their own row under the photo and role. */
-  @media (max-width: #{$xs - 1px}) {
-    grid-template-areas:
-      'name name'
-      'photo id'
-      'links links'
-      'actions actions';
-  }
+    'who'
+    'actions'
+    'title'
+    'bio'
+    'reach';
+  align-content: start;
+  gap: 24px;
+  padding-top: clamp(28px, 5vw, 56px);
+  padding-bottom: clamp(8px, 2vw, 24px);
+  overflow: clip;
 
   @media (min-width: $md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-areas:
-      'photo name'
-      'photo id'
-      'actions actions';
-    row-gap: 0;
+      'who actions'
+      'title title'
+      'bio bio'
+      'reach reach';
+    column-gap: 24px;
   }
 
   @media (min-width: $lg) {
-    grid-template-columns: 168px minmax(0, 1fr) auto;
-    grid-template-areas:
-      'photo name actions'
-      'photo id actions';
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas: none;
+    row-gap: 0;
+    min-height: min(100svh, 1080px);
+  }
+}
+
+/* The Š, set in Archivo itself and drawn as one shape behind everything. */
+.intro__mark {
+  position: absolute;
+  z-index: -1;
+  --mark-top: clamp(96px, 14vw, 120px);
+  top: var(--mark-top);
+  right: calc(var(--gutter) - 2%);
+  height: calc(100% - var(--mark-top));
+  max-width: 70%;
+  aspect-ratio: 488 / 895;
+  pointer-events: none;
+
+  /* The whole letter sits inside the intro: a cut edge would read as a panel, and there is none. */
+  @media (min-width: $lg) {
+    --mark-top: clamp(64px, 8vh, 104px);
+    right: calc(var(--gutter) + 4%);
+  }
+
+  path {
+    fill: var(--mark);
+  }
+}
+
+.intro__who {
+  grid-area: who;
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2vw, 24px);
+
+  @media (min-width: $lg) {
+    grid-area: 1 / 1 / 2 / 9;
   }
 }
 
 /*
  * Leaf-shaped portrait: top-left/bottom-right corners stay tight, top-right/bottom-left
- * open up as the screen widens, so the shape grows from a soft square on phones (~13/22px)
- * into a pronounced leaf on desktop (20/48px).
+ * open up as the screen widens.
  */
-.masthead__photo {
-  --leaf-tight: clamp(10px, 0.6rem + 1vw, 20px);
-  --leaf-open: clamp(18px, 0.75rem + 3vw, 48px);
-  grid-area: photo;
-  align-self: end;
+.intro__photo {
+  --leaf-tight: clamp(8px, 0.4rem + 0.5vw, 14px);
+  --leaf-open: clamp(14px, 0.6rem + 1.5vw, 30px);
+  flex: none;
+  width: clamp(68px, 3rem + 4vw, 104px);
   border-radius: var(--leaf-tight) var(--leaf-open);
   overflow: hidden;
-}
 
-.masthead__photo img {
-  width: 100%;
-  aspect-ratio: 1;
-  object-fit: cover;
-  object-position: 30% 30%;
-  background: var(--ground-deep);
-}
-
-.masthead__name {
-  grid-area: name;
-}
-
-.masthead__id {
-  grid-area: id;
-
-  /* Very narrow phones: role and links become grid items, so the links can drop under the photo. */
-  @media (max-width: #{$xs - 1px}) {
-    display: contents;
+  img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    object-position: 30% 30%;
+    background: var(--ground-deep);
   }
 }
 
-.masthead__contact {
-  grid-area: actions;
+.intro__hello {
+  font-size: clamp(1.625rem, 1.1rem + 1.6vw, 2.5rem);
+  font-weight: 820;
+  font-stretch: 78%;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-wrap: nowrap;
 }
 
-.masthead__name {
-  font-size: clamp(2.75rem, 10vw, 6rem);
-  font-weight: 860;
-  font-stretch: 68%;
-  line-height: 0.92;
-  letter-spacing: -0.015em;
-  padding-top: 0.12em; // room for the háček on Š
-}
-
-.masthead__role {
-  grid-area: id;
-  align-self: center;
-  margin-top: 0;
-  font-size: clamp(1.0625rem, 2vw, 1.375rem);
-  font-stretch: 92%;
-  line-height: 1.35;
-  color: var(--ink-soft);
-
-  @media (min-width: $md) {
-    margin-top: 12px;
-  }
-}
-
-.masthead__links {
-  display: flex;
-  gap: 20px;
-  margin-top: 10px;
-  font-weight: 550;
-
-  @media (max-width: #{$xs - 1px}) {
-    grid-area: links;
-    margin-top: 0;
-  }
-}
-
-.masthead__actions {
+.intro__actions {
   grid-area: actions;
   display: flex;
   flex-wrap: wrap;
@@ -130,14 +123,141 @@ $lg: 1024px;
   align-items: center;
 
   @media (min-width: $md) {
-    margin-top: 20px;
+    justify-content: flex-end;
   }
 
   @media (min-width: $lg) {
-    margin-top: 0;
-    justify-content: flex-end;
-    align-self: end;
-    padding-bottom: 6px;
+    grid-area: 1 / 9 / 2 / -1;
+  }
+}
+
+.intro__title {
+  grid-area: title;
+  margin-block: clamp(16px, 4vw, 40px);
+  font-size: clamp(3.75rem, 0.5rem + 14.5vw, 6rem);
+  font-weight: 860;
+  font-stretch: 70%;
+  line-height: 0.84;
+  letter-spacing: -0.025em;
+  word-spacing: 0.06em;
+  text-wrap: nowrap;
+
+  /* One line per span on screen; print runs them together. */
+  > span {
+    display: block;
+  }
+
+  @media (min-width: $lg) {
+    grid-area: 2 / 1 / 3 / -1;
+    align-self: center;
+    margin-block: 32px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: rise-in 800ms var(--ease-out) 120ms both;
+  }
+}
+
+/* Small type in full ink: the contrast with the title does the work, not grey. */
+.intro__bio,
+.intro__reach {
+  font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  line-height: 1.5;
+}
+
+.intro__bio {
+  grid-area: bio;
+  display: grid;
+  gap: 0.75em 24px;
+
+  p {
+    max-width: 34ch;
+  }
+
+  @media (min-width: $md) {
+    grid-template-columns: subgrid;
+
+    p {
+      max-width: none;
+    }
+  }
+
+  @media (min-width: $lg) {
+    grid-area: 3 / 1 / 4 / 9;
+
+    p:nth-child(1) {
+      grid-column: 1 / span 4;
+    }
+
+    p:nth-child(2) {
+      grid-column: 5 / span 4;
+    }
+  }
+}
+
+.intro__reach {
+  grid-area: reach;
+
+  @media (min-width: $md) and (max-width: #{$lg - 1px}) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 24px;
+  }
+
+  @media (min-width: $lg) {
+    grid-area: 3 / 10 / 4 / -1;
+  }
+
+  a {
+    color: var(--ink);
+    text-decoration-color: color-mix(in srgb, var(--ink) 35%, transparent);
+
+    &:hover {
+      color: var(--route-deep);
+      text-decoration-color: currentColor;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* The Š draws its outline once, then fills in. */
+  .intro__mark path {
+    stroke: var(--contour);
+    stroke-width: 1.5;
+    stroke-dasharray: 1;
+    animation:
+      mark-draw 1800ms var(--ease-out) 200ms both,
+      mark-fill 900ms ease-out 1300ms both,
+      mark-line-out 700ms ease-out 1700ms forwards;
+  }
+}
+
+@keyframes mark-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes mark-fill {
+  from {
+    fill-opacity: 0;
+  }
+}
+
+@keyframes mark-line-out {
+  to {
+    stroke-opacity: 0;
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
   }
 }
 

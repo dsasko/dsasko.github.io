@@ -35,46 +35,66 @@
     text-decoration-color: color-mix(in srgb, var(--route) 35%, transparent);
   }
 
-  /* Header: photo, identity, contact column */
-  .masthead {
+  /*
+   * Header: the screen intro becomes a CV header (photo, name, role, contact column) with the
+   * intro's title and paragraphs underneath. The greeting words, the Š and the screen contact list
+   * stay on screen.
+   */
+  .intro {
     grid-template-columns: 25mm minmax(0, 1fr) auto;
+    grid-template-rows: none;
     grid-template-areas:
       'photo name contact'
-      'photo id contact';
+      'photo role contact'
+      'title title title'
+      'bio bio bio';
     gap: 0 6mm;
     align-items: end;
-    padding: 0 0 4mm;
+    min-height: 0;
+    padding: 0 0 1mm;
+    overflow: visible;
   }
 
-  .masthead__contact {
-    grid-area: contact;
-    align-self: end;
+  .intro__who {
+    display: contents;
   }
 
-  .masthead__photo {
+  .intro__photo {
     --leaf-tight: 2.5mm;
     --leaf-open: 5mm;
+    grid-area: photo;
+    width: auto;
   }
 
-  .masthead__name {
+  .intro__hello {
+    grid-area: name;
+    padding-top: 0.12em; // room for the háček on Š
     font-size: 30pt;
+    font-weight: 860;
+    font-stretch: 68%;
+    line-height: 0.92;
+    letter-spacing: -0.015em;
   }
 
-  .masthead__role {
+  .intro__role {
+    grid-area: role;
     margin-top: 2mm;
     font-size: 11.5pt;
-    color: var(--ink);
+    font-stretch: 92%;
+    line-height: 1.35;
   }
 
   /* Location on its own, quieter line under the job title. */
-  .masthead__from {
+  .intro__from {
     display: block;
     margin-top: 0.4mm;
     font-size: 9pt;
     color: var(--muted);
   }
 
-  .masthead__contact {
+  .intro__contact {
+    grid-area: contact;
+    align-self: end;
     display: grid;
     grid-template-columns: auto auto;
     gap: 0.2mm 4mm;
@@ -86,6 +106,42 @@
 
     dd {
       font-weight: 600;
+    }
+  }
+
+  /* Summary: the same title and paragraphs as the screen intro, scaled for paper, under a rule. */
+  .intro__title {
+    grid-area: title;
+    margin: 4mm 0 0;
+    padding-top: 2.6mm;
+    border-top: 0.6pt solid var(--ink);
+    font-size: 20pt;
+    line-height: 1;
+    letter-spacing: -0.01em;
+    text-wrap: wrap;
+    animation: none;
+
+    > span {
+      display: inline;
+    }
+  }
+
+  /* The short lines run on as one paragraph: two-up, they wrap early and look unbalanced. */
+  .intro__bio {
+    grid-area: bio;
+    display: block;
+    margin-top: 2mm;
+    font-size: 10pt;
+    line-height: 1.35;
+    font-variant-numeric: tabular-nums lining-nums;
+    break-inside: avoid;
+
+    p {
+      display: inline;
+    }
+
+    p + p::before {
+      content: ' ';
     }
   }
 
