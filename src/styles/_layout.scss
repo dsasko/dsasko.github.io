@@ -134,17 +134,25 @@ $lg: 1024px;
 .intro__title {
   grid-area: title;
   margin-block: clamp(16px, 4vw, 40px);
-  font-size: clamp(3.75rem, 0.5rem + 14.5vw, 6rem);
+  /* Sized to its longest line: 6.8em as three lines on phones, 10.3em as two from 720px. */
+  --line: 7.4;
+  --title-max: 4.5rem;
+  font-size: min((100vw - var(--gutter) * 2) / var(--line), var(--title-max));
   font-weight: 860;
   font-stretch: 70%;
   line-height: 0.84;
   letter-spacing: -0.025em;
   word-spacing: 0.06em;
-  text-wrap: nowrap;
 
-  /* One line per span on screen; print runs them together. */
+  /* Each span starts a new line on screen; print runs them together. */
   > span {
     display: block;
+  }
+
+  @media (min-width: $md) {
+    --line: 10.6;
+    --title-max: 6rem;
+    text-wrap: nowrap;
   }
 
   @media (min-width: $lg) {
