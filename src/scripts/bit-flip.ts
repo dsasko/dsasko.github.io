@@ -1,6 +1,6 @@
 /**
  * "A byte/8 about me": hovering "byte/8" scrambles it into "bit"; leaving the heading scrambles it
- * back.
+ * back. Below 1024px it follows scroll instead, flipping as the heading passes mid-screen.
  * Both directions take exactly DURATION and always play the same frames: each sequence is built
  * once from a fixed seed, with positions settling left to right on their target character.
  * Under reduced motion the swap is instant. Screen readers always hear "bit" from a visually
@@ -76,22 +76,53 @@ function play(frames: string[][]) {
   raf = requestAnimationFrame(tick);
 }
 
+const heading = root?.closest<HTMLElement>('h2');
+let isBit = false;
+
+function flip(next: boolean) {
+  if (next === isBit) return;
+  isBit = next;
+  play(isBit ? toBit : toByte);
+}
+
+// Matches $lg in _layout.scss, where the page leaves its stacked layout.
+const narrow = window.matchMedia('(max-width: 1023px)');
+
 /*
  * Entering "byte/8" starts the flip, but only leaving the whole heading flips it back. "bit" is
  * narrower than "byte/8", so a pointer on the word's right edge would otherwise fall off the
  * shrinking word, flip it back, land on it again as it grows, and loop.
  */
-const heading = root?.closest<HTMLElement>('h2');
-let isBit = false;
-
 root?.addEventListener('pointerenter', () => {
-  if (isBit) return;
-  isBit = true;
-  play(toBit);
+  if (!narrow.matches) flip(true);
 });
 
 heading?.addEventListener('pointerleave', () => {
-  if (!isBit) return;
-  isBit = false;
-  play(toByte);
+  if (!narrow.matches) flip(false);
 });
+
+// Narrow: "bit" while the heading is above the middle of the screen, "byte/8" while it is below.
+let scrollFrame = 0;
+
+function followScroll() {
+  scrollFrame = 0;
+  if (!heading || !narrow.matches) return;
+  const { top, height } = heading.getBoundingClientRect();
+  const middle = top + height / 2;
+  // On tall screens the heading starts above the middle, so there it flips after a short scroll.
+  const line = Math.min(window.innerHeight / 2, middle + window.scrollY - 80);
+  flip(middle < line);
+}
+
+window.addEventListener(
+  'scroll',
+  () => {
+    if (!scrollFrame) scrollFrame = requestAnimationFrame(followScroll);
+  },
+  { passive: true },
+);
+narrow.addEventListener('change', () => {
+  if (narrow.matches) followScroll();
+  else flip(false);
+});
+followScroll();
