@@ -150,6 +150,11 @@
     break-inside: avoid;
   }
 
+  /* Page 3 always opens with the preferred tools, however much room is left before it. */
+  .section[aria-labelledby='stack'] {
+    break-before: page;
+  }
+
   /*
    * Sections: fixed 33mm title column + content column. Built from plain block flow (a floated
    * title, an indented body) rather than grid, because Firefox can't split a grid row across
